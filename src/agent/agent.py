@@ -71,12 +71,12 @@ def search_images(query: str) -> str:
         for _, page, path, score in search_images_clip(query, 3):
             SOURCES.append((page, "image", float(score)))
             out.append(f"Image page {page} (similarité CLIP {score:.2f}) : {path}")
-    except Exception as e:
-        out.append(f"(Recherche CLIP indisponible : {type(e).__name__})")
+    except Exception:
+        return "Aucune image trouvée."
     desc = _search("image", query)
     if not desc.startswith("Aucun"):
         out.append("Descriptions automatiques (peu fiables, jamais pour les détails) :\n" + desc)
-    if len(out) == 1 and out[0].startswith("(Recherche CLIP"):
+    if not out:
         return "Aucune image trouvée."
     return "\n".join(out) + "\nIndique les pages et invite à consulter les images."
 
@@ -88,6 +88,7 @@ Tu disposes d'outils de recherche dans le manuel : utilise-les AVANT de répondr
 Règles :
 - Choisis l'outil adapté : tableaux pour pannes et fréquences, texte pour procédures.
 - Tu peux faire plusieurs recherches si la première ne suffit pas.
+- Pour chaque recherche, utilise comme requête la question de l'utilisateur recopiée telle quelle (phrase complète), pas une liste de mots-clés.
 - Réponds en français, uniquement à partir des résultats des outils. N'ajoute aucune information externe.
 - Cite la page après chaque information, par exemple (p.16).
 - Pour un tableau de pannes, reprends chaque cause avec SON remède sans mélanger les lignes.

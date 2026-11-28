@@ -1,0 +1,11 @@
+[1/2] Extraction de data/pdfs/demo_upload_atelier_orion.pdf
+Counter({'text': 3})
+[2/2] Indexation (embeddings BGE-M3, long sur CPU)
+Connexion PostgreSQL OK
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 12932.42it/s]
+LLM is explicitly disabled. Using MockLLM.
+3 chunks à indexer
+Generating embeddings:   0%|          | 0/3 [00:00<?, ?it/s]Generating embeddings: 100%|██████████| 3/3 [00:01<00:00,  2.09it/s]Generating embeddings: 100%|██████████| 3/3 [00:01<00:00,  2.09it/s]
+Indexation terminée
+PIPELINE TERMINE

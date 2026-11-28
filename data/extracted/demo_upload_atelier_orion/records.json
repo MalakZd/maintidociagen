@@ -1,0 +1,20 @@
+[
+ {
+  "source": "demo_upload_atelier_orion",
+  "page": 1,
+  "type": "text",
+  "content": "Atelier Orion - Fiche de demonstration\nCe document fictif sert uniquement a tester l'ajout d'un PDF dans MAINTiDOC. Il decrit le\nbanc de formation Orion et trois rubriques de suivi administratif."
+ },
+ {
+  "source": "demo_upload_atelier_orion",
+  "page": 2,
+  "type": "text",
+  "content": "Atelier Orion - Registre de suivi\nLe code de suivi du banc Orion est ORION-7429. Ce code figure sur la fiche de suivi du\nbanc et sert a identifier le dossier lors des exercices de formation."
+ },
+ {
+  "source": "demo_upload_atelier_orion",
+  "page": 3,
+  "type": "text",
+  "content": "Atelier Orion - Archivage\nLes fiches du banc Orion sont rangees dans le dossier Formation, rubrique Exercices. Le\nregistre de demonstration est mis a jour par le coordinateur de formation."
+ }
+]

@@ -1,0 +1,202 @@
+﻿##### Le compresseur ne démarre pas, quelles sont les causes et les remèdes ?
+python : Could not reach the Hub (Cannot reach 
+https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To 
+disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using 
+cached commit hash for 'BAAI/bge-m3'.
+At line:11 char:26
++   $t = Measure-Command { python src/agent/agent.py $q 2>&1 | Out-File ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not reach... 'BAAI/bge-m3'.: 
+   String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 
+9500.04it/s]
+LLM is explicitly disabled. Using MockLLM.
+  -> outil : search_tables {'query': 'Le compresseur ne d├⌐marre pas, quelles sont les causes et les rem├¿des ?'}
+
+=== R├ëPONSE ===
+Selon le manuel (p.30), voici les causes et rem├¿des pour un compresseur qui ne d├⌐marre pas :
+
+**Causes et rem├¿des :**
+
+| Cause | Rem├¿de |
+|---|---|
+| Pas de courant ├⌐lectrique | V├⌐rifiez la ligne ├⌐lectrique |
+| Fusible grill├⌐ | Remplacez le fusible grill├⌐ |
+| Courant ├⌐lectrique trop faible | V├⌐rifiez la ligne ├⌐lectrique |
+| Protection thermique du moteur (consommation de courant trop ├⌐lev├⌐e) | Contr├┤lez le groupe compresseur |
+| Protection thermique du moteur (r├⌐glage trop bas de la protection thermique) | Corriger le r├⌐glage de la protection thermique |
+| Probl├¿mes avec le circuit ├⌐lectrique | Inverser les phases du moteur |
+| Probl├¿mes avec le circuit ├⌐lectrique | V├⌐rifier les fusibles |
+| Probl├¿mes avec le circuit ├⌐lectrique | Assurez-vous que le courant soit suffisant |
+| Probl├¿mes avec le circuit ├⌐lectrique | Assurez-vous que le moteur soit aliment├⌐ |
+
+En cas de doute, faites intervenir un technicien habilit├⌐.
+
+=== OUTILS UTILIS├ëS ===
+- search_tables {'query': 'Le compresseur ne d├⌐marre pas, quelles sont les causes et les rem├¿des ?'}
+
+=== PAGES CONSULT├ëES ===
+p.3 (table) score=0.56
+p.30 (table) score=0.74
+p.54 (table) score=0.54
+TEMPS : 578 s
+##### Que faire en cas d'alarme ?
+python : Could not reach the Hub (Cannot reach 
+https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To 
+disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using 
+cached commit hash for 'BAAI/bge-m3'.
+At line:11 char:26
++   $t = Measure-Command { python src/agent/agent.py $q 2>&1 | Out-File ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not reach... 'BAAI/bge-m3'.: 
+   String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 
+8544.60it/s]
+LLM is explicitly disabled. Using MockLLM.
+  -> outil : search_text {'query': "que faire en cas d'alarme"}
+##### Le compresseur ne démarre pas, quelles sont les causes et les remèdes ?
+python : Could not reach the Hub (Cannot reach 
+https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To 
+disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using 
+cached commit hash for 'BAAI/bge-m3'.
+At line:11 char:26
++   $t = Measure-Command { python src/agent/agent.py $q 2>&1 | Out-File ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not reach... 'BAAI/bge-m3'.: 
+   String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 
+20807.35it/s]
+LLM is explicitly disabled. Using MockLLM.
+  -> outil : search_tables {'query': 'Le compresseur ne d├⌐marre pas, quelles sont les causes et les rem├¿des ?'}
+
+=== R├ëPONSE ===
+Selon le manuel (p.30), voici les causes et rem├¿des pour un compresseur qui ne d├⌐marre pas :
+
+**Causes et rem├¿des :**
+
+| Cause | Rem├¿de |
+|---|---|
+| Pas de courant ├⌐lectrique | V├⌐rifiez la ligne ├⌐lectrique |
+| Fusible grill├⌐ | Remplacez le fusible grill├⌐ |
+| Courant ├⌐lectrique trop faible | V├⌐rifiez la ligne ├⌐lectrique |
+| Protection thermique du moteur (consommation de courant trop ├⌐lev├⌐e) | Contr├┤lez le groupe compresseur |
+| Protection thermique du moteur (r├⌐glage trop bas de la protection thermique) | Corriger le r├⌐glage de la protection thermique |
+| Probl├¿mes avec le circuit ├⌐lectrique | Inverser les phases du moteur |
+| Probl├¿mes avec le circuit ├⌐lectrique | V├⌐rifier les fusibles |
+| Probl├¿mes avec le circuit ├⌐lectrique | Assurez-vous que le courant soit suffisant |
+| Probl├¿mes avec le circuit ├⌐lectrique | Assurez-vous que le moteur soit aliment├⌐ |
+
+En cas de doute, faites intervenir un technicien habilit├⌐.
+
+=== OUTILS UTILIS├ëS ===
+- search_tables {'query': 'Le compresseur ne d├⌐marre pas, quelles sont les causes et les rem├¿des ?'}
+
+=== PAGES CONSULT├ëES ===
+p.3 (table) score=0.56
+p.30 (table) score=0.74
+p.54 (table) score=0.54
+TEMPS : 322 s
+##### Que faire en cas d'alarme ?
+python : Could not reach the Hub (Cannot reach 
+https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To 
+disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using 
+cached commit hash for 'BAAI/bge-m3'.
+At line:11 char:26
++   $t = Measure-Command { python src/agent/agent.py $q 2>&1 | Out-File ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not reach... 'BAAI/bge-m3'.: 
+   String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 
+18960.32it/s]
+LLM is explicitly disabled. Using MockLLM.
+  -> outil : search_text {'query': "que faire en cas d'alarme"}
+
+=== R├ëPONSE ===
+En cas d'alarme, voici les actions ├á mener selon le manuel :
+
+**Actions g├⌐n├⌐rales (p.29) :**
+- En cas d'alarme g├⌐n├⌐rale, la lumi├¿re LED rouge s'allume, l'alarm├⌐ envoie un signal sonore et le compresseur s'├⌐teint automatiquement.
+- Appuyez sur le bouton **"RESET"** pour r├⌐initialiser l'alarme.
+- V├⌐rifiez que la m├¬me alarme ne se d├⌐clenche pas ├á nouveau.
+- Si la m├¬me alarme se d├⌐clenche ├á nouveau, vous devez **contacter votre revendeur local** et signaler le probl├¿me.
+
+**Cas sp├⌐cifique - Alarme de niveau d'huile (p.17) :**
+- Faites un appoint d'huile dans le compresseur jusqu'au niveau maximal.
+- Appuyez sur **"Reset"** pour r├⌐initialiser l'alarme, puis **"START"** pour d├⌐marrer le compresseur.
+- Si l'alarme de niveau d'huile se d├⌐clenche ├á nouveau rapidement, **appelez un technicien** pour v├⌐rifier toute ├⌐ventuelle anomalie.
+
+Les alarmes peuvent ├¬tre d├⌐clench├⌐es par :
+- D├⌐passement des valeurs maximales ou minimales des param├¿tres
+- Signal envoy├⌐ par les capteurs plac├⌐s dans le compresseur
+- Surtension ├⌐lectrique (non li├⌐e ├á un dysfonctionnement)
+
+En cas de doute, faites intervenir un technicien habilit├⌐.
+
+=== OUTILS UTILIS├ëS ===
+- search_text {'query': "que faire en cas d'alarme"}
+
+=== PAGES CONSULT├ëES ===
+p.17 (text) score=0.54
+p.27 (text) score=0.57
+p.29 (text) score=0.57
+p.29 (text) score=0.59
+TEMPS : 292 s
+##### Comment choisir l'unité de température (Celsius ou Fahrenheit) ?
+python : Could not reach the Hub (Cannot reach 
+https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To 
+disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using 
+cached commit hash for 'BAAI/bge-m3'.
+At line:11 char:26
++   $t = Measure-Command { python src/agent/agent.py $q 2>&1 | Out-File ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not reach... 'BAAI/bge-m3'.: 
+   String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê| 391/391 [00:00<00:00, 
+20130.02it/s]
+LLM is explicitly disabled. Using MockLLM.
+  -> outil : search_text {'query': "Comment choisir l'unit├⌐ de temp├⌐rature (Celsius ou Fahrenheit) ?"}
+  -> outil : search_text {'query': 's├⌐lection unit├⌐ temp├⌐rature Celsius Fahrenheit r├⌐glage panneau contr├┤le'}
+
+=== R├ëPONSE ===
+Pour choisir l'unit├⌐ de temp├⌐rature (Celsius ou Fahrenheit), vous devez acc├⌐der au menu de r├⌐glages du panneau de contr├┤le :
+
+1.  Appuyez en m├¬me temps sur **"PAGE"** et les **2 fl├¿ches** pour entrer en mode r├⌐glage (une ├⌐toile appara├«t dans chaque angle de l'├⌐cran) (p.25).
+2.  Naviguez ├á l'aide des boutons **PAGE**, **Γû▓**, **Γû╝** jusqu'├á trouver l'option **"S├⌐lection du type d'unit├⌐ pour la temp├⌐rature"** (p.27).
+3.  S├⌐lectionnez soit **CELSIUS**, soit **FAHRENHEIT**.
+
+En cas de doute, faites intervenir un technicien habilit├⌐.
+
+=== OUTILS UTILIS├ëS ===
+- search_text {'query': "Comment choisir l'unit├⌐ de temp├⌐rature (Celsius ou Fahrenheit) ?"}
+- search_text {'query': 's├⌐lection unit├⌐ temp├⌐rature Celsius Fahrenheit r├⌐glage panneau contr├┤le'}
+
+=== PAGES CONSULT├ëES ===
+p.11 (text) score=0.46
+p.17 (text) score=0.44
+p.24 (text) score=0.55
+p.25 (text) score=0.50
+p.25 (text) score=0.58
+p.27 (text) score=0.58
+p.27 (text) score=0.58
+p.53 (text) score=0.53
+TEMPS : 506 s

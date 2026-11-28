@@ -1,20 +1,157 @@
 {
- "data\\extracted\\pacific_compresseur_plongee\\images\\p006_0.png": {
-  "source": "pacific_compresseur_plongee",
-  "page": 6,
-  "description": "La figure présente un schéma détaillé d'un bloc compresseur avec des numéros associés à différentes pièces. On voit plusieurs pistons (12), une vanne principale ou régulateur de pression (8) et diverses parties du système, comme les serpentins de refroidissement intermédiaires (9-6). Les tuyaux reliant ces composants sont visibles ainsi que des ressorts (7 & 4/5) qui pourraient servir à la réduction d'oscillation. Le schéma est bien organisé et met en évidence les différentes étapes de fonctionnement du compresseur, sans mentionner explicitement le type précis ou l'état actuel des composants visibles dans cette vue explosee.",
-  "auto_generated": true
- },
- "data\\extracted\\pacific_compresseur_plongee\\images\\p006_1.png": {
-  "source": "pacific_compresseur_plongee",
-  "page": 6,
-  "description": "La figure présente un schéma détaillé d'un bloc compresseur avec des numéros associés à divers composants. On voit plusieurs pistons (15), une soupape ouverte vers le haut (9) et la partie supérieure du volant de l'inertie (4). Des ressorts sont visibles autour, probablement pour maintenir les pièces en place sous pression.\n\nLes numéros 6 à 8 semblent indiquer des tuyaux ou conduits. Le numéro 10 pourrait représenter un radiateur intermédiaire de refroidissement du compresseur et le nombre 3 une partie inférieure du bloc, peut-être la base sur laquelle repose l'ensemble.\n\nLes numéros sont clairs sans ambiguïté pour les composants visibles.",
-  "auto_generated": true
- },
- "data\\extracted\\pacific_compresseur_plongee\\images\\p011_0.png": {
-  "source": "pacific_compresseur_plongee",
-  "page": 11,
-  "description": "La figure présente un schéma de principe d'un système de refroidissement ou de climatisation, probablement associée au type PACIFIC mentionné dans le contexte du manuel.\n\nLe compresseur est représenté par une boîte rouge (D) avec des flèches indiquant la direction du flux. L'entrée principale se trouve à l'avant gauche et sort de là vers un point marqué comme \"sortie\" sur le côté droit, où les gaz sont probablement refroidis ou conditionnés.\n\nDes tuyaux en cuivre (C) relient différents points dans ce système pour assurer la circulation du fluide. L'entrée principale est indiquée par une flèche bleue et jaune à l'intérieur de cette boîte rouge, tandis que le point \"sortie\" a des lignes rouges.\n\nL'étiquette (E) au bas pourrait désigner un élément comme la base ou le pied du compresseur.",
-  "auto_generated": true
- }
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p006_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  6,
+                                                                             "description":  "Dessin annoté du bloc compresseur assemblé, avec cylindres à ailettes, conduites et serpentins."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p006_1.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  6,
+                                                                             "description":  "Seconde vue annotée du compresseur avec cylindres inclinés, conduites et serpentins."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p011_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  11,
+                                                                             "description":  "Schéma d\u0027un local avec un équipement, une entrée (A), une sortie (B) et des dégagements repérés."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p014_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  14,
+                                                                             "description":  "Robinet à molette avec positions Ouvert, Fermé et Purge et entrée haute pression sous le robinet."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p018_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  18,
+                                                                             "description":  "Cartouche cylindrique de filtre dont les couches internes sont visibles à travers l\u0027enveloppe."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p019_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  19,
+                                                                             "description":  "Trois graphiques comparent la durée de vie des cartouches PAC-01, PAC-02 et PAC-03 selon la température et l\u0027humidité."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p021_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  21,
+                                                                             "description":  "Vue éclatée d\u0027un ensemble de raccordement avec raccords, corps central, disque et joints toriques."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p022_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  22,
+                                                                             "description":  "Vue éclatée d\u0027un boîtier circulaire avec vis, raccords et empilement de joints."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p023_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  23,
+                                                                             "description":  "Illustration annotée du panneau de commande électronique Nardi avec écran, boutons, voyants et commande rotative."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p023_1.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  23,
+                                                                             "description":  "Photographie d\u0027un boîtier rectangulaire vissé sur le compresseur, entouré de raccords et conduites."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p031_1.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  31,
+                                                                             "description":  "Vue éclatée d\u0027un arbre mécanique avec bielles, bagues et éléments de fixation repérés."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p032_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  32,
+                                                                             "description":  "Vue éclatée du carter du compresseur avec flasque, disques à ailettes et roue à rayons."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p033_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  33,
+                                                                             "description":  "Vue éclatée du carter et des pièces rotatives, avec une hélice à plusieurs pales."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p034_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  34,
+                                                                             "description":  "Vue éclatée du carter avec raccords, conduites et éléments de fixation référencés."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p035_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  35,
+                                                                             "description":  "Vue éclatée verticale avec filtre, plaques, joints, cylindre à ailettes et piston."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p036_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  36,
+                                                                             "description":  "Vue éclatée d\u0027un ensemble de compression avec filtre cylindrique, tête à ailettes, plaques, joints et piston."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p037_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  37,
+                                                                             "description":  "Vue éclatée verticale d\u0027un ensemble de compression, avec pièces cylindriques, plaques, joints et raccords latéraux."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p039_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  39,
+                                                                             "description":  "Vue éclatée d\u0027un ensemble à tête ronde, avec corps à ailettes, piston, joints et petites pièces repérées."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p040_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  40,
+                                                                             "description":  "Vue éclatée d\u0027un ensemble de compression avec tête circulaire percée, raccord latéral, cylindre à ailettes et joints."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p041_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  41,
+                                                                             "description":  "Deux sous-ensembles en vue éclatée, avec cylindre à ailettes à gauche et boîtier rond et joints à droite."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p042_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  42,
+                                                                             "description":  "Vue éclatée d\u0027un ensemble vertical à cylindre et d\u0027un boîtier circulaire séparé, avec raccords et joints."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p043_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  43,
+                                                                             "description":  "Vue éclatée d\u0027un ensemble cylindrique à cuve avec couvercle, tige interne, joints et raccords."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p044_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  44,
+                                                                             "description":  "Vue éclatée d\u0027un cylindre à cuve avec support, couvercle, éléments internes et raccords."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p045_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  45,
+                                                                             "description":  "Schéma du compresseur assemblé, entouré de serpentins et de conduites dont les raccordements sont repérés."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p046_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  46,
+                                                                             "description":  "Bloc compresseur entouré de conduites et de serpentins repérés, avec tubulures et fixations à droite."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p047_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  47,
+                                                                             "description":  "Vue éclatée d\u0027un filtre cylindrique avec corps, cartouche, couvercle, joints et bloc de raccordement."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p048_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  48,
+                                                                             "description":  "Vue éclatée d\u0027un ensemble de filtration avec corps cylindrique, cartouche, embase, raccords et joints."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p049_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  49,
+                                                                             "description":  "Vue éclatée d\u0027un filtre à cartouche montrant corps, couvercle, joints et pièces de raccordement."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p050_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  50,
+                                                                             "description":  "Vue éclatée d\u0027un robinet à molette rouge avec ressorts, joints, corps du robinet et raccords."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p051_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  51,
+                                                                             "description":  "Vue éclatée d\u0027un robinet à molette noire, avec raccords, joints, ressorts et fixations repérés."
+                                                                         },
+    "data\\extracted\\pacific_compresseur_plongee\\images\\p052_0.png":  {
+                                                                             "source":  "pacific_compresseur_plongee",
+                                                                             "page":  52,
+                                                                             "description":  "Vue éclatée d\u0027un bloc à plusieurs orifices, avec couvercle, supports, raccords et petites pièces."
+                                                                         }
 }
