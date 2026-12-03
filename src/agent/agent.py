@@ -1,4 +1,5 @@
 import sys
+from contextvars import ContextVar
 from llama_index.core import VectorStoreIndex, Settings
 from llama_index.core.vector_stores import MetadataFilters, MetadataFilter
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
@@ -9,7 +10,7 @@ from langchain_core.tools import tool
 from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
 
 LLM = "qwen3.5:latest"
-MAX_STEPS = 4
+MAX_STEPS = 2
 
 Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-m3")
 Settings.llm = None
@@ -31,6 +32,7 @@ RETRIEVERS = {
 }
 
 SOURCES = []  # références collectées pendant l'exécution
+IMAGE_RESULTS = ContextVar("image_results", default=None)
 
 def _search(doc_type: str, query: str) -> str:
     nodes = RETRIEVERS[doc_type].retrieve(query)
@@ -68,8 +70,13 @@ def search_images(query: str) -> str:
     try:
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "retrieval"))
         from clip_search import search_images_clip
-        for _, page, path, score in search_images_clip(query, 3):
+        for source, page, path, score in search_images_clip(query, 3):
             SOURCES.append((page, "image", float(score)))
+            images = IMAGE_RESULTS.get()
+            if images is not None:
+                image = (source, page, path, float(score))
+                if not any(item[:3] == image[:3] for item in images):
+                    images.append(image)
             out.append(f"Image page {page} (similarité CLIP {score:.2f}) : {path}")
     except Exception:
         return "Aucune image trouvée."
@@ -96,9 +103,25 @@ Règles :
 - Si les résultats ne contiennent pas la réponse : « Je ne trouve pas cette information dans les documents. »
 - Termine par : « En cas de doute, faites intervenir un technicien habilité. »"""
 
-llm = ChatOllama(model=LLM, temperature=0, num_ctx=6144).bind_tools(TOOLS)
+# Avoid hidden thinking tokens on the CPU and repeated model loading.
+# Keep the context window and document citations unchanged.
+base_llm = ChatOllama(
+    model=LLM, temperature=0, num_ctx=6144, reasoning=False, keep_alive="30m"
+)
+llm = base_llm.bind_tools(TOOLS)
 
-def run_agent(question: str, verbose: bool = True):
+def run_agent(question: str, verbose: bool = True, *, image_results=None):
+    """Collecte éventuellement les images CLIP sans modifier le retour historique."""
+    if image_results is not None:
+        image_results.clear()
+    token = IMAGE_RESULTS.set(image_results)
+    try:
+        return _run_agent(question, verbose)
+    finally:
+        IMAGE_RESULTS.reset(token)
+
+
+def _run_agent(question: str, verbose: bool = True):
     SOURCES.clear()
     messages = [SystemMessage(content=SYSTEM), HumanMessage(content=question)]
     steps = []
@@ -114,7 +137,7 @@ def run_agent(question: str, verbose: bool = True):
             result = TOOLS_BY_NAME[call["name"]].invoke(call["args"])
             messages.append(ToolMessage(content=result, tool_call_id=call["id"]))
     # limite atteinte : on force une réponse sans outils
-    final = ChatOllama(model=LLM, temperature=0, num_ctx=6144).invoke(messages)
+    final = base_llm.invoke(messages)
     return final.content.strip(), steps, sorted(set(SOURCES))
 
 if __name__ == "__main__":

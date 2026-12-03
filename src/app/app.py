@@ -10,6 +10,53 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
+st.set_page_config(page_title="MAINTiDOC · Assistant maintenance", page_icon="🔧", layout="wide")
+st.html("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+:root { color-scheme: light; }
+.stApp { background: #f5f7fa; color: #172c40; font-family: 'DM Sans', sans-serif; }
+h1,h2,h3 { font-family: 'Manrope', sans-serif !important; color: #172c40; }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"] { max-width: 1190px; padding-top: 2.5rem; padding-bottom: 2rem; }
+[data-testid="stSidebar"] { background: #fff; border-right: 1px solid #e3e9ee; }
+[data-testid="stSidebar"] h2 { font-size: 1rem; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .85rem; }
+.brand { font: 800 25px 'Manrope', sans-serif; letter-spacing: -1px; margin-bottom: 4px; }
+.brand span { color: #008579; }
+.eyebrow { color: #008579; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.muted { color: #617285; font-size: 13px; line-height: 1.7; }
+.document-card { padding: 18px; background: #f2f7f7; border: 1px solid #dce9e7; border-radius: 14px; }
+.document-icon { font-size: 24px; margin-bottom: 10px; }
+.document-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.tag { display: inline-block; color: #23766b; background: #e0f1ec; padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; margin-top: 12px; }
+.hero { padding: 32px 36px; border-radius: 20px; background: #123b43; position: relative; overflow: hidden; margin: 10px 0 20px; }
+.hero:after { content: ''; width: 240px; height: 240px; border: 40px solid #ffffff08; border-radius: 50%; position: absolute; right: -55px; top: -100px; pointer-events: none; }
+.hero .eyebrow { color: #80d8c5; }
+.hero h1 { color: white; font-size: clamp(25px, 3vw, 37px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.25; margin: 12px 0; padding: 0; }
+.hero p { color: #c1d8db; max-width: 610px; font-size: 15px; margin: 0; line-height: 1.7; }
+.section-label { font-weight: 700; font-size: 15px; margin: 10px 0 6px; }
+[data-testid="stForm"] { background: white; border: 1px solid #e0e7ed; border-radius: 16px; padding: 22px; }
+[data-testid="stForm"] label, [data-testid="stForm"] label p,
+[data-testid="stForm"] [data-testid="stCaptionContainer"] { color: #000 !important; }
+.stTextInput [data-baseweb="input"],
+.stTextInput [data-baseweb="base-input"] { background-color: #fff !important; border-radius: 10px; }
+.stTextInput input { background-color: #fff !important; color: #000 !important; -webkit-text-fill-color: #000 !important; caret-color: #000; }
+.stTextInput input::placeholder { color: #595959 !important; -webkit-text-fill-color: #595959 !important; opacity: 1; }
+.stButton button, .stFormSubmitButton button { border-radius: 10px; min-height: 44px; font-weight: 600; }
+.stButton button[kind="secondary"] { background: white; border: 1px solid #dde5eb; color: #244354; }
+.stButton button[kind="secondary"]:hover { border-color: #008579; background: #edf7f4; color: #00776a; }
+button[kind="primary"] { background: #008579; border-color: #008579; color: white; }
+button[kind="primary"]:hover { background: #006d64; border-color: #006d64; }
+.empty { text-align: center; padding: 36px 18px; margin-top: 16px; border: 1px dashed #cddae2; border-radius: 16px; }
+.empty-icon { margin: auto auto 12px; color: #008579; font-size: 28px; }
+.empty strong { display: block; font-size: 16px; margin-bottom: 6px; }
+.footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid #dfe6ec; color: #66788a; font-size: 12px; }
+[data-testid="stExpander"] { background: white; border-radius: 12px; }
+@media(max-width: 640px) { .hero { padding: 24px; } [data-testid="stMainBlockContainer"] { padding-top: 1rem; } }
+</style>
+""")
+
 def purge_source(stem: str):
     """Supprime les anciens chunks de ce document pour éviter les doublons."""
     import psycopg2
@@ -23,8 +70,15 @@ def purge_source(stem: str):
         st.warning(f"Purge impossible (premier import ?) : {e}")
 
 with st.sidebar:
-    st.header("Ajouter un document")
-    up = st.file_uploader("PDF à indexer", type="pdf")
+    st.html('<div class="brand">MAINT<span>i</span>DOC<span>.</span></div><div class="muted">Votre documentation, à portée de main.</div>')
+    st.divider()
+    st.html('<div class="eyebrow">Bibliothèque</div>')
+    st.html('''<div class="document-card"><div class="document-icon">▤</div>
+        <div class="document-title">Compresseur Pacific</div><div class="muted">Nardi · Manuel d’utilisation<br>59 pages de documentation</div>
+        <span class="tag">Document de référence</span></div>''')
+    st.header("Enrichir la bibliothèque")
+    st.caption("Ajoutez un manuel pour retrouver ses procédures et ses schémas.")
+    up = st.file_uploader("Importer un document PDF", type="pdf")
     if up and st.button("Lancer l'indexation"):
         pdf_path = ROOT / "data" / "pdfs" / up.name
         pdf_path.parent.mkdir(parents=True, exist_ok=True)
@@ -54,44 +108,92 @@ with st.sidebar:
         with st.expander("Journal"):
             st.code(Path(ing["log"]).read_text(encoding="utf-8", errors="ignore")[-1500:])
 
-st.set_page_config(page_title="MAINTiDOC", page_icon="🔧", layout="wide")
-
 @st.cache_resource(show_spinner="Chargement des modèles (1re fois : quelques minutes)...")
 def load_agent():
+    import importlib
+    # Refresh an already imported agent after changes to its inference settings.
+    if "agent" in sys.modules:
+        return importlib.reload(sys.modules["agent"])
     import agent
     return agent
 
-st.title("🔧 MAINTiDOC")
-st.caption("Assistant documentaire pour la maintenance. Il ne pilote aucun équipement "
-           "et ne remplace pas un technicien habilité.")
+st.html('<div class="eyebrow">Espace maintenance / Assistant documentaire</div>')
+st.html('''<div class="hero"><div class="eyebrow">Comprendre · Diagnostiquer · Entretenir</div>
+    <h1>La bonne information.<br>Au bon moment.</h1>
+    <p>Interrogez vos manuels en langage naturel. Retrouvez les procédures,
+    les solutions de dépannage et les schémas utiles à vos interventions.</p></div>''')
 
-with st.sidebar:
-    st.header("Document indexé")
-    st.write("**Compresseur Pacific (Nardi)**, 59 pages")
+st.html('<div class="section-label">Par où commencer ?</div>')
+examples = [
+    ("◷  Entretien", "Comment vidanger l'huile du compresseur ?"),
+    ("⚙  Dépannage", "Le compresseur ne démarre pas, quelles sont les causes et les remèdes ?"),
+    ("↻  Filtres", "Quand remplacer les cartouches de filtre ?"),
+    ("⚑  Alarmes", "Que faire en cas d'alarme ?"),
+    ("▧  Schémas", "Montre-moi le panneau de commande électronique."),
+]
+for col, (label, example) in zip(st.columns(5), examples):
+    if col.button(label, help=example, use_container_width=True):
+        st.session_state["q"] = example
+
+with st.form("question_form"):
+    question = st.text_input("Quelle information recherchez-vous ?", key="q",
+                             placeholder="Ex. : Comment vidanger l’huile du compresseur ?")
+    submitted = st.form_submit_button("Rechercher dans les documents →", type="primary")
+    st.caption("Une question précise aide à retrouver les passages les plus utiles.")
+
+if submitted:
+    if not question.strip():
+        st.warning("Saisissez une question pour lancer la recherche.")
+    else:
+        try:
+            ag = load_agent()
+            images = []
+            with st.spinner("Consultation des documents et préparation de votre réponse…"):
+                text, steps, sources = ag.run_agent(question, verbose=False, image_results=images)
+            st.session_state["result"] = (question, text, steps, sources, images)
+        except Exception:
+            st.error("La recherche n’a pas pu aboutir. Vérifiez que PostgreSQL et Ollama sont démarrés, puis réessayez.")
+
+if "result" in st.session_state:
+    answered_question, text, steps, sources, images = st.session_state["result"]
     st.divider()
-    for ex in ["Comment vidanger l'huile du compresseur ?",
-               "Le compresseur ne démarre pas, quelles sont les causes et les remèdes ?",
-               "Quand remplacer les cartouches de filtre ?",
-               "Que faire en cas d'alarme ?"]:
-        if st.button(ex, use_container_width=True):
-            st.session_state["q"] = ex
-
-question = st.text_input("Posez votre question technique", key="q")
-
-if st.button("Rechercher", type="primary") and question.strip():
-
-    ag = load_agent()
-    with st.spinner("L'agent choisit ses outils et rédige la réponse..."):
-        text, steps, sources = ag.run_agent(question, verbose=False)
-
-    col1, col2 = st.columns([3, 2])
+    st.caption(f"Résultats pour : {answered_question}")
+    col1, col2 = st.columns([3, 1], gap="large")
     with col1:
-        st.subheader("Réponse")
+        st.subheader("Votre réponse")
         st.markdown(text)
     with col2:
-        st.subheader("Raisonnement de l'agent")
-        for name, args in steps:
-            st.code(f"{name}({args.get('query', args)})")
-        st.subheader("Pages consultées")
-        for page, typ, score in sources:
-            st.write(f"p.{page} ({typ}) · score {score:.2f}")
+        st.subheader("Sources consultées")
+        labels = {"text": "Texte", "table": "Tableau", "image": "Image"}
+        for page, typ in dict.fromkeys((page, typ) for page, typ, _ in sources):
+            st.markdown(f"**Page {page}** · {labels.get(typ, typ)}")
+        if not sources:
+            st.caption("Aucune page citée pour cette réponse.")
+        with st.expander("Détails de la recherche"):
+            for name, args in steps:
+                st.caption(labels.get(name.removeprefix("search_").rstrip("s"), name))
+                st.write(args.get("query", args))
+
+    if images:
+        st.subheader("Images retrouvées")
+        for source, page, image_path, score in images:
+            path = Path(image_path)
+            if not path.is_absolute():
+                path = ROOT / path
+            caption = f"{source} · p.{page} · similarité CLIP {score:.2f}"
+            if not path.is_file():
+                st.warning(f"Image indisponible : {source}, page {page}.")
+                continue
+            try:
+                st.image(str(path), caption=caption, width=600)
+            except (OSError, ValueError):
+                st.warning(f"Impossible d’afficher l’image : {source}, page {page}.")
+    elif any(name == "search_images" for name, _ in steps):
+        st.info("Aucune image à afficher pour cette recherche.")
+else:
+    st.html('''<div class="empty"><div class="empty-icon">⌕</div>
+        <strong>Votre prochaine réponse commence ici</strong>
+        <div class="muted">Choisissez un sujet ou posez votre question.<br>
+        La réponse et les pages consultées apparaîtront dans cet espace.</div></div>''')
+
+st.html('<div class="footer">MAINTiDOC · Aide documentaire à la maintenance. Ne pilote aucun équipement et ne remplace pas un technicien habilité.</div>')

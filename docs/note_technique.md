@@ -67,6 +67,68 @@ Les réponses sont résumées à partir des extraits du rapport de la première 
 | Que faire en cas d'alarme ? | Ligne de commande | p. 17 (0,54), p. 27 (0,57), p. 29 (0,57 et 0,59) | L'agent a cité la p. 29 pour les alarmes générales et la p. 17 pour le niveau d'huile. Page attendue retrouvée. Durée de 292 s. |
 | Comment choisir l'unité de température (Celsius ou Fahrenheit) ? | Ligne de commande | p. 11 (0,46), p. 17 (0,44), p. 24 (0,55), p. 25 (0,50 et 0,58), p. 27 (0,58, deux passages), p. 53 (0,53) | Deux appels à la recherche de texte. La réponse cite la p. 25 pour accéder au menu et la p. 27 pour choisir Celsius ou Fahrenheit. Page attendue retrouvée. Durée de 506 s. |
 
-## 7. Conclusion et suite
+## 7. Captures d’écran de la démonstration
+
+Les six captures suivantes ont été réalisées le 3 décembre 2026 dans l’interface Streamlit. Elles présentent la saisie d’une question, les réponses textuelles, les sources consultées, les résultats visuels et le traitement d’une question hors sujet. Elles illustrent les résultats réellement affichés ; les observations ci-dessous distinguent le fonctionnement de l’interface de la pertinence des réponses.
+
+### 7.1. Interface d’accueil
+
+![Interface MAINTiDOC avec bibliothèque, import PDF, raccourcis thématiques et question de vidange saisie](images/01-interface.png)
+
+*Figure 1 — Interface MAINTiDOC permettant de poser une question technique et d’ajouter un document à indexer.*
+
+### 7.2. Recherche d’une procédure de maintenance
+
+**Question :** « Comment vidanger l’huile du compresseur ? »
+
+![Réponse à la question de vidange avec neuf étapes et sources textuelles des pages 14, 15 et 16](images/02-vidange.png)
+
+*Figure 2 — Réponse de vidange en neuf étapes citant la page 16 du manuel ; les pages 14, 15 et 16 apparaissent parmi les sources consultées.*
+
+La capture montre une réponse structurée et une référence de page. Elle ne constitue pas, à elle seule, une vérification de chaque instruction par rapport au PDF original.
+
+### 7.3. Recherche dans les tableaux de dépannage
+
+**Question :** « Le compresseur ne démarre pas, quelles sont les causes et les remèdes ? »
+
+![Réponse de dépannage dans Streamlit avec causes et remèdes, sources des pages 3, 30 et 58 et détails de recherche ouverts](images/03-depannage.png)
+
+*Figure 3 — Consultation du tableau de dépannage pour identifier les causes et les remèdes possibles d’un défaut de démarrage.*
+
+La réponse cite la page 30 et affiche des sources de type « Tableau » aux pages 3, 30 et 58. Le panneau de détails montre une requête abrégée (« compresseur ne démarre pas causes remèdes »), malgré la consigne de transmettre la question complète. Ce comportement reste une limite observée de l’agent.
+
+### 7.4. Recherche visuelle avec CLIP
+
+L’interface affiche désormais les images renvoyées par CLIP sous la réponse, avec leur source, leur page et leur score de similarité. Les résultats identiques sont dédupliqués ; un fichier absent donne lieu à un avertissement. Cet affichage ne modifie pas la pertinence du classement CLIP.
+
+**Question :** « Montre-moi le panneau de commande électronique. »
+
+![Réponse de recherche visuelle et affichage du panneau de commande de la page 23](images/04-recherche-panneau.png)
+
+*Figure 4 — Réponse de recherche visuelle citant les pages 23, 34 et 36 et affichant en premier le panneau de commande de la page 23.*
+
+![Suite des images retrouvées : vue éclatée de la page 34 avec similarité CLIP de 0,26](images/05-resultat-clip.png)
+
+*Figure 5 — Suite du résultat visuel : une vue éclatée de la page 34, moins pertinente pour la question, est affichée avec une similarité CLIP de 0,26. La légende du résultat précédent, page 23, indique également 0,26 après arrondi.*
+
+Ces captures confirment l’affichage des images et de leurs références, mais montrent aussi une limite de pertinence : la réponse qualifie l’image de la page 34 de panneau de commande alors que l’image visible est une vue éclatée mécanique. La page 36 est citée dans la réponse, mais son image n’apparaît pas dans les captures fournies. Le score CLIP est une mesure de similarité, pas une probabilité de réponse correcte.
+
+### 7.5. Question hors sujet
+
+**Question :** « Quelle est la capitale de la France ? »
+
+![Question hors sujet et refus documentaire sans page citée](images/06-hors-sujet.png)
+
+*Figure 6 — L’agent répond « Je ne trouve pas cette information dans les documents. » et n’affiche aucune page citée.*
+
+Ce résultat illustre le respect du périmètre documentaire pour cette question. Le panneau de détails étant fermé, la capture ne permet pas de conclure à l’absence d’appels d’outils.
+
+### 7.6. Ajout et indexation d’un nouveau document
+
+**Document de test :** `demo_upload_atelier_orion.pdf`.
+
+Le test d’upload et de recherche sur le document Orion est décrit en section 4 : le journal se termine par `PIPELINE TERMINE` et la réponse obtenue contient `ORION-7429` (p. 2). Aucune des six captures fournies ne montre cette démonstration ; elle n’est donc pas illustrée ici.
+
+## 8. Conclusion et suite
 
 L'extraction, les chemins d'indexation, le RAG agentique et l'interface sont implémentés. La Partie I reste partielle en conditions de démonstration. L'index texte et tableaux a été reconstitué et la question de vidange a été validée. Le parcours de question-réponse dans Streamlit est validé pour la vidange. L'upload d'un PDF de trois pages et la réponse fondée sur ce document ont été validés avec le PDF de test Orion. Le test CLIP sur le panneau a trouvé une image pertinente sur trois.
