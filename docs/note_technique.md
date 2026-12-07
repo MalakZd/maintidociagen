@@ -1,5 +1,7 @@
 # Note technique · Partie I de MAINTiDOC
 
+L’incrément suivant est documenté séparément : [Étape 3 — Orchestration agentique et MCP](etape3.md), avec le workflow, les contrôles de validation humaine, les tests et le scénario de démonstration.
+
 ## 1. Objectif et document
 
 MAINTiDOC aide un technicien à retrouver une procédure, une ligne de dépannage ou un schéma dans un manuel de maintenance. La démonstration repose sur le manuel d'utilisation et d'entretien du compresseur de plongée Nardi Pacific E/P/PG/D/M, révision 2019. Le PDF local comporte 59 pages, et le nom du fichier sans extension, `pacific_compresseur_plongee`, sert d'identifiant de source. Les pages sont numérotées à partir de 1 par l'extracteur.

@@ -9,6 +9,7 @@ import subprocess, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 
 st.set_page_config(page_title="MAINTiDOC · Assistant maintenance", page_icon="🔧", layout="wide")
 st.html("""
@@ -43,6 +44,9 @@ h1,h2,h3 { font-family: 'Manrope', sans-serif !important; color: #172c40; }
 .stTextInput [data-baseweb="base-input"] { background-color: #fff !important; border-radius: 10px; }
 .stTextInput input { background-color: #fff !important; color: #000 !important; -webkit-text-fill-color: #000 !important; caret-color: #000; }
 .stTextInput input::placeholder { color: #595959 !important; -webkit-text-fill-color: #595959 !important; opacity: 1; }
+.stTextArea textarea { background: #fff !important; color: #000 !important; -webkit-text-fill-color: #000 !important; caret-color: #000; }
+.stTextArea textarea::placeholder { color: #595959 !important; -webkit-text-fill-color: #595959 !important; }
+[data-testid="stSidebar"] label p, .brand, .document-title { color: #172c40 !important; }
 .stButton button, .stFormSubmitButton button { border-radius: 10px; min-height: 44px; font-weight: 600; }
 .stButton button[kind="secondary"] { background: white; border: 1px solid #dde5eb; color: #244354; }
 .stButton button[kind="secondary"]:hover { border-color: #008579; background: #edf7f4; color: #00776a; }
@@ -71,6 +75,7 @@ def purge_source(stem: str):
 
 with st.sidebar:
     st.html('<div class="brand">MAINT<span>i</span>DOC<span>.</span></div><div class="muted">Votre documentation, à portée de main.</div>')
+    section = st.radio("Espace de travail", ["Assistant documentaire", "Interventions et tickets"])
     st.divider()
     st.html('<div class="eyebrow">Bibliothèque</div>')
     st.html('''<div class="document-card"><div class="document-icon">▤</div>
@@ -107,6 +112,11 @@ with st.sidebar:
             st.rerun()
         with st.expander("Journal"):
             st.code(Path(ing["log"]).read_text(encoding="utf-8", errors="ignore")[-1500:])
+
+if section == "Interventions et tickets":
+    from src.app.maintenance_ui import render
+    render()
+    st.stop()
 
 @st.cache_resource(show_spinner="Chargement des modèles (1re fois : quelques minutes)...")
 def load_agent():
