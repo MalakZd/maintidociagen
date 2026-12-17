@@ -26,21 +26,21 @@ class PhotoQuestionTests(unittest.TestCase):
             clarification="Peux-tu préciser la référence du panneau ?",
         )
 
-        def search(question, *, verbose, image_results, document_sources, visual_context):
+        def search(question, visual_context):
             self.assertEqual(visual_context, observation.description)
-            document_sources.append(("pacific_compresseur_plongee", 23, "image", 0.6))
-            return "La figure du panneau se trouve à la page 23.", [], []
+            sources = [("pacific_compresseur_plongee", 23, "image", 0.6)]
+            return "La figure du panneau se trouve à la page 23.", [], sources, []
 
         agent = Mock()
-        agent.run_agent.side_effect = search
+        agent.run_multimodal.side_effect = search
         with patch.object(photo, "analyze_photo", return_value=observation):
             reply, _, _ = photo.answer_photo("Où est le schéma du panneau ?", b"photo", lambda: agent)
 
             self.assertEqual([citation.page for citation in reply.citations], [23])
             self.assertIsNone(reply.clarification)
 
-            agent.run_agent.side_effect = None
-            agent.run_agent.return_value = ("", [], [])
+            agent.run_multimodal.side_effect = None
+            agent.run_multimodal.return_value = ("", [], [], [])
             reply, _, _ = photo.answer_photo("Où est le schéma du panneau ?", b"photo", lambda: agent)
             self.assertEqual(reply.clarification, observation.clarification)
             self.assertFalse(reply.citations)

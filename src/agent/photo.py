@@ -97,12 +97,7 @@ def answer_photo(question: str, content: bytes, load_agent):
     if not observation.description:
         return PhotoAnswer(observation=observation, clarification=observation.clarification or BETTER_PHOTO), [], []
 
-    document_sources = []
-    images = []
-    answer, steps, _ = load_agent().run_agent(
-        question, verbose=False, image_results=images, document_sources=document_sources,
-        visual_context=observation.description,
-    )
+    answer, steps, document_sources, images = load_agent().run_multimodal(question, observation.description)
     unique_references = dict.fromkeys(
         (source, page, kind) for source, page, kind, _ in document_sources if source
     )

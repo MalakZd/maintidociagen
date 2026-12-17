@@ -118,14 +118,19 @@ if section == "Interventions et tickets":
     render()
     st.stop()
 
-@st.cache_resource(show_spinner="Chargement des modèles (1re fois : quelques minutes)...")
-def load_agent():
+@st.cache_resource(show_spinner="Chargement des modèles (1re fois : quelques minutes)...", max_entries=1)
+def _load_agent(revision: int):
+    """Recharge le module quand la version du fichier change."""
     import importlib
-    # Refresh an already imported agent after changes to its inference settings.
     module = sys.modules.get("agent")
     if module is not None:
         return importlib.reload(module)
     return importlib.import_module("agent")
+
+
+def load_agent():
+    return _load_agent((ROOT / "src" / "agent" / "agent.py").stat().st_mtime_ns)
+
 
 st.html('<div class="eyebrow">Espace maintenance / Assistant documentaire</div>')
 st.html('''<div class="hero"><div class="eyebrow">Comprendre · Diagnostiquer · Entretenir</div>
@@ -207,6 +212,16 @@ if photo_result or result:
                 st.text(uncertainty)
         if reply.clarification:
             st.info(reply.clarification)
+        ranking = next((args for name, args in steps if name == "classement_multimodal"), None)
+        if ranking and ranking["results"]:
+            with st.expander("Classement documentaire"):
+                if ranking["model"]:
+                    st.caption(f"Reranker · {ranking['model']}")
+                else:
+                    st.caption("Fusion seule · reranker local indisponible")
+                if not ranking["clip_available"]:
+                    st.caption("Recherche CLIP indisponible")
+                st.dataframe(ranking["results"], hide_index=True)
 
     if text or not photo_result:
         col1, col2 = st.columns([3, 1], gap="large")
@@ -221,10 +236,11 @@ if photo_result or result:
                 st.markdown(f"{source} · {page_label}" if source else page_label)
             if not sources:
                 st.caption("Aucune page citée pour cette réponse.")
-            with st.expander("Détails de la recherche"):
-                for name, args in steps:
-                    st.caption(labels.get(name.removeprefix("search_").rstrip("s"), name))
-                    st.write(args.get("query", args))
+            if not photo_result:
+                with st.expander("Détails de la recherche"):
+                    for name, args in steps:
+                        st.caption(labels.get(name.removeprefix("search_").rstrip("s"), name))
+                        st.write(args.get("query", args))
 
     if images:
         st.subheader("Images retrouvées")
@@ -232,7 +248,9 @@ if photo_result or result:
             path = Path(image_path)
             if not path.is_absolute():
                 path = ROOT / path
-            caption = f"{source} · p.{page} · similarité CLIP {score:.2f}"
+            caption = f"{source} · p.{page}"
+            if score is not None:
+                caption += f" · similarité CLIP {score:.2f}"
             if not path.is_file():
                 st.warning(f"Image indisponible : {source}, page {page}.")
                 continue

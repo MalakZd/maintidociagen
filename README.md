@@ -16,6 +16,18 @@ Après installation des nouvelles dépendances, redémarrer le processus Streaml
 
 Ce guide utilise l’environnement du projet déjà configuré. Le fichier historique [requirements.txt](requirements.txt) ne décrit pas encore toutes les dépendances du RAG et ne suffit pas à reproduire l’application entière sur une machine vierge.
 
+## Classement des résultats du parcours photo
+
+Le parcours photo fusionne les listes des passages, des tableaux, des descriptions d’images et de CLIP. Il applique ensuite le [reranker multilingue MiniLM](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1). Le panneau **Classement documentaire** affiche le rang de chaque résultat avant et après reclassement. L’assistant utilise les cinq premiers résultats pour préparer la réponse documentaire.
+
+Pour installer le reranker dans un nouvel environnement du projet, télécharger ses poids publics et son tokenizer une seule fois depuis la racine. Les fichiers occupent environ 493 Mo dans `.runtime`.
+
+```powershell
+.\.venv\Scripts\hf.exe download cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 config.json model.safetensors tokenizer.json tokenizer_config.json special_tokens_map.json sentencepiece.bpe.model --revision 1427fd6 --local-dir .runtime/models/mmarco-mMiniLMv2-L12-H384-v1
+```
+
+Streamlit charge ce modèle depuis le disque. Tant que les poids sont indisponibles, le panneau indique que le rang provient de la fusion seule.
+
 ## Tests de l’étape 3
 
 ```powershell
