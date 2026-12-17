@@ -122,10 +122,10 @@ if section == "Interventions et tickets":
 def load_agent():
     import importlib
     # Refresh an already imported agent after changes to its inference settings.
-    if "agent" in sys.modules:
-        return importlib.reload(sys.modules["agent"])
-    import agent
-    return agent
+    module = sys.modules.get("agent")
+    if module is not None:
+        return importlib.reload(module)
+    return importlib.import_module("agent")
 
 st.html('<div class="eyebrow">Espace maintenance / Assistant documentaire</div>')
 st.html('''<div class="hero"><div class="eyebrow">Comprendre · Diagnostiquer · Entretenir</div>
@@ -148,12 +148,32 @@ for col, (label, example) in zip(st.columns(5), examples):
 with st.form("question_form"):
     question = st.text_input("Quelle information recherchez-vous ?", key="q",
                              placeholder="Ex. : Comment vidanger l’huile du compresseur ?")
+    photo = st.file_uploader("Joindre une photo (facultatif)", type=["jpg", "jpeg", "png"],
+                             key="equipment_photo", max_upload_size=10)
     submitted = st.form_submit_button("Rechercher dans les documents →", type="primary")
     st.caption("Une question précise aide à retrouver les passages les plus utiles.")
 
 if submitted:
     if not question.strip():
         st.warning("Saisissez une question pour lancer la recherche.")
+    elif photo is not None:
+        from httpx import TimeoutException
+
+        from src.agent.photo import InvalidPhoto, answer_photo
+
+        try:
+            with st.spinner("Analyse de la photo et consultation des documents…"):
+                reply, steps, images = answer_photo(question.strip(), photo.getvalue(), load_agent)
+            st.session_state["photo_result"] = (question, photo.name, reply, steps, images)
+            if reply.answer:
+                sources = [(c.page, c.kind, None) for c in reply.citations]
+                st.session_state["result"] = (question, reply.answer, steps, sources, images)
+        except InvalidPhoto as exc:
+            st.warning(str(exc))
+        except TimeoutException:
+            st.error("Le délai d’analyse est dépassé. Vous pouvez réessayer ou chercher avec une description de l’équipement.")
+        except Exception:
+            st.error("L’analyse de la photo n’a pas pu aboutir. Vérifiez les services locaux Ollama et PostgreSQL, puis réessayez.")
     else:
         try:
             ag = load_agent()
@@ -161,28 +181,50 @@ if submitted:
             with st.spinner("Consultation des documents et préparation de votre réponse…"):
                 text, steps, sources = ag.run_agent(question, verbose=False, image_results=images)
             st.session_state["result"] = (question, text, steps, sources, images)
+            st.session_state.pop("photo_result", None)
         except Exception:
             st.error("La recherche n’a pas pu aboutir. Vérifiez que PostgreSQL et Ollama sont démarrés, puis réessayez.")
 
-if "result" in st.session_state:
-    answered_question, text, steps, sources, images = st.session_state["result"]
+photo_result = st.session_state.get("photo_result")
+result = st.session_state.get("result")
+if photo_result:
+    answered_question, filename, reply, steps, images = photo_result
+    text = reply.answer
+    sources = [(c.source, c.page, c.kind) for c in reply.citations]
+elif result:
+    answered_question, text, steps, search_sources, images = result
+    sources = list(dict.fromkeys((None, page, kind) for page, kind, _ in search_sources))
+
+if photo_result or result:
     st.divider()
     st.caption(f"Résultats pour : {answered_question}")
-    col1, col2 = st.columns([3, 1], gap="large")
-    with col1:
-        st.subheader("Votre réponse")
-        st.markdown(text)
-    with col2:
-        st.subheader("Sources consultées")
-        labels = {"text": "Texte", "table": "Tableau", "image": "Image"}
-        for page, typ in dict.fromkeys((page, typ) for page, typ, _ in sources):
-            st.markdown(f"**Page {page}** · {labels.get(typ, typ)}")
-        if not sources:
-            st.caption("Aucune page citée pour cette réponse.")
-        with st.expander("Détails de la recherche"):
-            for name, args in steps:
-                st.caption(labels.get(name.removeprefix("search_").rstrip("s"), name))
-                st.write(args.get("query", args))
+    if photo_result:
+        with st.expander("Observations sur la photo", expanded=True):
+            st.text(filename)
+            if reply.observation.description:
+                st.text(reply.observation.description)
+            for uncertainty in reply.observation.uncertainties:
+                st.text(uncertainty)
+        if reply.clarification:
+            st.info(reply.clarification)
+
+    if text or not photo_result:
+        col1, col2 = st.columns([3, 1], gap="large")
+        with col1:
+            st.subheader("Votre réponse")
+            st.markdown(text)
+        with col2:
+            st.subheader("Sources consultées")
+            labels = {"text": "Texte", "table": "Tableau", "image": "Image"}
+            for source, page, typ in sources:
+                page_label = f"**Page {page}** · {labels.get(typ, typ)}"
+                st.markdown(f"{source} · {page_label}" if source else page_label)
+            if not sources:
+                st.caption("Aucune page citée pour cette réponse.")
+            with st.expander("Détails de la recherche"):
+                for name, args in steps:
+                    st.caption(labels.get(name.removeprefix("search_").rstrip("s"), name))
+                    st.write(args.get("query", args))
 
     if images:
         st.subheader("Images retrouvées")
@@ -198,7 +240,7 @@ if "result" in st.session_state:
                 st.image(str(path), caption=caption, width=600)
             except (OSError, ValueError):
                 st.warning(f"Impossible d’afficher l’image : {source}, page {page}.")
-    elif any(name == "search_images" for name, _ in steps):
+    elif (text or not photo_result) and any(name == "search_images" for name, _ in steps):
         st.info("Aucune image à afficher pour cette recherche.")
 else:
     st.html('''<div class="empty"><div class="empty-icon">⌕</div>

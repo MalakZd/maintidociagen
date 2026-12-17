@@ -31,8 +31,14 @@ RETRIEVERS = {
     "image": make_retriever("image", 3),
 }
 
-SOURCES = []  # références collectées pendant l'exécution
+DOCUMENT_SOURCES = ContextVar("document_sources", default=None)
 IMAGE_RESULTS = ContextVar("image_results", default=None)
+
+def _record_source(source, page, kind, score):
+    sources = DOCUMENT_SOURCES.get()
+    if sources is not None:
+        sources.append((source, page, kind, score))
+
 
 def _search(doc_type: str, query: str) -> str:
     nodes = RETRIEVERS[doc_type].retrieve(query)
@@ -42,7 +48,8 @@ def _search(doc_type: str, query: str) -> str:
     out = []
     for n in nodes:
         m = n.node.metadata
-        SOURCES.append((m["page"], m["type"], n.score))
+        source = m.get("source")
+        _record_source(source, m["page"], m["type"], float(n.score))
         out.append(f"(page {m['page']}, {m['type']}, score {n.score:.2f})\n{n.node.text[:1200]}")
     return "\n\n".join(out)
     
@@ -71,7 +78,7 @@ def search_images(query: str) -> str:
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "retrieval"))
         from clip_search import search_images_clip
         for source, page, path, score in search_images_clip(query, 3):
-            SOURCES.append((page, "image", float(score)))
+            _record_source(source, page, "image", float(score))
             images = IMAGE_RESULTS.get()
             if images is not None:
                 image = (source, page, path, float(score))
@@ -95,7 +102,7 @@ Tu disposes d'outils de recherche dans le manuel : utilise-les AVANT de répondr
 Règles :
 - Choisis l'outil adapté : tableaux pour pannes et fréquences, texte pour procédures.
 - Tu peux faire plusieurs recherches si la première ne suffit pas.
-- Pour chaque recherche, utilise comme requête la question de l'utilisateur recopiée telle quelle (phrase complète), pas une liste de mots-clés.
+- {search_instruction}
 - Réponds en français, uniquement à partir des résultats des outils. N'ajoute aucune information externe.
 - Cite la page après chaque information, par exemple (p.16).
 - Pour un tableau de pannes, reprends chaque cause avec SON remède sans mélanger les lignes.
@@ -110,26 +117,43 @@ base_llm = ChatOllama(
 )
 llm = base_llm.bind_tools(TOOLS)
 
-def run_agent(question: str, verbose: bool = True, *, image_results=None):
-    """Collecte éventuellement les images CLIP sans modifier le retour historique."""
+def run_agent(question: str, verbose: bool = True, *, image_results=None, document_sources=None,
+              visual_context: str = ""):
+    """Collecte les références par requête et conserve le format du retour historique."""
     if image_results is not None:
         image_results.clear()
-    token = IMAGE_RESULTS.set(image_results)
+    sources = document_sources if document_sources is not None else []
+    sources.clear()
+    image_token = IMAGE_RESULTS.set(image_results)
+    source_token = DOCUMENT_SOURCES.set(sources)
     try:
-        return _run_agent(question, verbose)
+        answer, steps = _run_agent(question, verbose, visual_context)
+        return answer, steps, sorted({(page, kind, score) for _, page, kind, score in sources})
     finally:
-        IMAGE_RESULTS.reset(token)
+        DOCUMENT_SOURCES.reset(source_token)
+        IMAGE_RESULTS.reset(image_token)
 
 
-def _run_agent(question: str, verbose: bool = True):
-    SOURCES.clear()
-    messages = [SystemMessage(content=SYSTEM), HumanMessage(content=question)]
+def _run_agent(question: str, verbose: bool, visual_context: str):
+    search_instruction = (
+        "Pour chaque recherche, utilise comme requête la question de l'utilisateur recopiée "
+        "telle quelle (phrase complète), pas une liste de mots-clés."
+    )
+    if visual_context:
+        search_instruction = (
+            "Pour chaque recherche, combine la question de l'utilisateur et les détails pertinents "
+            "de l'observation visuelle. Cette observation sert uniquement à guider la recherche documentaire. "
+            "Présente les correspondances des documents comme des pistes quand l'identité de la pièce reste incertaine."
+        )
+        question = f"{question}\n\nObservation visuelle non vérifiée : {visual_context}"
+    system = SYSTEM.format(search_instruction=search_instruction)
+    messages = [SystemMessage(content=system), HumanMessage(content=question)]
     steps = []
     for _ in range(MAX_STEPS):
         ai = llm.invoke(messages)
         messages.append(ai)
         if not ai.tool_calls:
-            return ai.content.strip(), steps, sorted(set(SOURCES))
+            return ai.content.strip(), steps
         for call in ai.tool_calls:
             steps.append((call["name"], call["args"]))
             if verbose:
@@ -138,7 +162,7 @@ def _run_agent(question: str, verbose: bool = True):
             messages.append(ToolMessage(content=result, tool_call_id=call["id"]))
     # limite atteinte : on force une réponse sans outils
     final = base_llm.invoke(messages)
-    return final.content.strip(), steps, sorted(set(SOURCES))
+    return final.content.strip(), steps
 
 if __name__ == "__main__":
     q = " ".join(sys.argv[1:]) or "Le compresseur ne démarre pas, quelles sont les causes et les remèdes ?"

@@ -3,4 +3,8 @@ pdfplumber
 sentence-transformers
 psycopg[binary]
 pgvector
+httpx
+ollama
+Pillow
+pydantic>=2
 
