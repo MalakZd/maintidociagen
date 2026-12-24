@@ -1,0 +1,53 @@
+{
+  "name": "maintidoc-reranker-v1",
+  "created": "2026-12-24T16:21:44+00:00",
+  "base_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "base_revision": "1427fd6",
+  "weights_path": ".runtime/models/maintidoc-reranker-v1",
+  "weights_sha256": "23802748cd7e34eb9c35504eb9556d43aafb05d7f29fc8ca7a5306d4335b0f2f",
+  "train_data": {
+    "file": "data/reranker/train.jsonl",
+    "triplets": 858,
+    "sha256": "1d9d8669f3f2eb58b2f4eb5908d21431904ef715e691598c6d57cc2883e75125"
+  },
+  "validation": {
+    "file": "data/reranker/questions_annotated.jsonl (split=val)",
+    "questions": 38,
+    "candidates": "BGE-M3 top 20"
+  },
+  "hyperparameters": {
+    "loss": "RankNet (softplus(s_neg - s_pos))",
+    "epochs": 2,
+    "batch_triplets": 8,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "warmup": "10 % linéaire puis décroissance linéaire",
+    "max_length": 256,
+    "grad_clip": 1.0,
+    "seed": 42,
+    "device": "cpu",
+    "trainable_layers": "6 couches hautes + tête (embeddings gelés)"
+  },
+  "selected_epoch": 1,
+  "history": [
+    {
+      "epoch": 0,
+      "mrr@10": 0.6741541353383459,
+      "ndcg@5": 0.6458161329163987
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.35540159495064505,
+      "mrr@10": 0.6877506265664161,
+      "ndcg@5": 0.6613402566729331
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.18307478207929376,
+      "mrr@10": 0.6732456140350878,
+      "ndcg@5": 0.6693831728912211
+    }
+  ],
+  "training_seconds": 3623,
+  "torch": "2.15.0+cpu"
+}

@@ -1,0 +1,15 @@
+Paramètres entraînés : 10,795,009 / 117,641,089
+Validation avant adaptation : {'mrr@10': 0.6741541353383459, 'ndcg@5': 0.6458161329163987}
+  époque 1, pas 20 : perte 0.424 (380 s)
+  époque 1, pas 40 : perte 0.402 (785 s)
+  époque 1, pas 60 : perte 0.273 (1063 s)
+  époque 1, pas 80 : perte 0.401 (1408 s)
+  époque 1, pas 100 : perte 0.316 (1770 s)
+Époque 1 : {'epoch': 1, 'train_loss': 0.35540159495064505, 'mrr@10': 0.6877506265664161, 'ndcg@5': 0.6613402566729331} (2020 s)
+  époque 2, pas 20 : perte 0.169 (2283 s)
+  époque 2, pas 40 : perte 0.200 (2535 s)
+  époque 2, pas 60 : perte 0.110 (2788 s)
+  époque 2, pas 80 : perte 0.231 (3055 s)
+  époque 2, pas 100 : perte 0.236 (3325 s)
+Époque 2 : {'epoch': 2, 'train_loss': 0.18307478207929376, 'mrr@10': 0.6732456140350878, 'ndcg@5': 0.6693831728912211} (3621 s)
+Modèle adapté enregistré dans C:\Users\Malak\OneDrive\Documents\M2_EMSI\maintidoc\.runtime\models\maintidoc-reranker-v1 (époque 1), fiche : C:\Users\Malak\OneDrive\Documents\M2_EMSI\maintidoc\models\reranker\maintidoc-reranker-v1.json
