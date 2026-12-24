@@ -1,0 +1,53 @@
+{
+  "questions": 436,
+  "questions_par_partition": {
+    "test": 102,
+    "train": 286,
+    "val": 38
+  },
+  "questions_exclues_chevauchement": [
+    "q067",
+    "q094",
+    "q231",
+    "q259",
+    "q339",
+    "q365",
+    "q377",
+    "q383",
+    "q407",
+    "q410"
+  ],
+  "triplets_par_partition": {
+    "train": 858,
+    "val": 114,
+    "test": 306
+  },
+  "triplets_total": 1278,
+  "negatifs_par_question": 3,
+  "types_des_positifs": {
+    "text": 1071,
+    "table": 108,
+    "image": 99
+  },
+  "types_des_negatifs": {
+    "text": 895,
+    "table": 298,
+    "image": 85
+  },
+  "avertissements": [
+    "q030 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q036 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q042 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q046 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q189 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q203 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q222 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q228 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q247 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q276 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q284 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q314 : 1 passage(s) pertinent(s) sans la preuve exacte",
+    "q428 : 1 passage(s) pertinent(s) sans la preuve exacte"
+  ],
+  "sha256_triplets": "5f7317c38303f844c42a3ec0f25d4a60dcca80d732b676dbefeb9b5f579a15eb"
+}
