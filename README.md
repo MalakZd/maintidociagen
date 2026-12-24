@@ -3,6 +3,7 @@
 Assistant documentaire de maintenance : recherche dans un manuel, réponses sourcées et recherche d’images. L’étape 3 ajoute un service MCP local simulé, un workflow LangGraph et des tickets soumis à validation humaine.
 
 - [Note technique de la partie I et captures](docs/note_technique.md)
+- [Étape 2 : jeu de données, reranker adapté et rapport comparatif nDCG@5 / MRR@10](docs/etape2_finetuning.md)
 - [Étape 3 : architecture, installation, tests et scénario de démonstration](docs/etape3.md)
 
 ## Lancer avec l’environnement existant
@@ -27,6 +28,8 @@ Pour installer le reranker dans un nouvel environnement du projet, télécharger
 ```
 
 Streamlit charge ce modèle depuis le disque. Tant que les poids sont indisponibles, le panneau indique que le rang provient de la fusion seule.
+
+Le reranker adapté au manuel, `maintidoc-reranker-v1`, est utilisé en priorité quand ses poids sont présents sous `.runtime/models/maintidoc-reranker-v1`. Ses poids ne sont pas dans Git : il faut les régénérer avec `python -m src.finetune.train_reranker`. Sa fiche versionnée se trouve dans [models/reranker](models/reranker). Pour revenir au modèle d'origine, définir `MAINTIDOC_RERANKER=origine`. Le détail des mesures est dans le [rapport de l'étape 2](docs/etape2_finetuning.md).
 
 ## Tests de l’étape 3
 

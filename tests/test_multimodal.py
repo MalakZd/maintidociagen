@@ -28,7 +28,8 @@ class MultimodalRankingTests(unittest.TestCase):
         model = Mock()
         model.predict.return_value = [-5.1, 2.2]
         fused = [other, target]
-        with patch("src.retrieval.multimodal._load_reranker", return_value=model):
+        with patch("src.retrieval.multimodal._load_reranker", return_value=model), \
+                patch("src.retrieval.multimodal.reranker_name", return_value="test-reranker"):
             ranked, model_name = rerank("Où est le schéma du panneau ?", fused)
 
         self.assertEqual(ranked, [target, other])
@@ -39,3 +40,20 @@ class MultimodalRankingTests(unittest.TestCase):
         candidate = Candidate("pacific", 23, "image", "panneau.png", "Panneau électronique")
         with patch("src.retrieval.multimodal._load_reranker", side_effect=FileNotFoundError):
             self.assertEqual(rerank("Où est le panneau ?", [candidate]), ([candidate], None))
+
+
+class RerankerChoiceTests(unittest.TestCase):
+    def test_adapted_reranker_is_used_only_when_its_weights_exist(self):
+        import tempfile
+        from pathlib import Path
+        from src.retrieval import multimodal
+
+        with tempfile.TemporaryDirectory() as folder, patch.object(multimodal, "MODELS", Path(folder)):
+            with patch.dict("os.environ", {}, clear=False):
+                self.assertEqual(multimodal.reranker_name(), multimodal.ORIGINAL_RERANKER)
+                weights = Path(folder) / multimodal.ADAPTED_RERANKER
+                weights.mkdir()
+                (weights / "model.safetensors").write_bytes(b"")
+                self.assertEqual(multimodal.reranker_name(), multimodal.ADAPTED_RERANKER)
+            with patch.dict("os.environ", {"MAINTIDOC_RERANKER": "origine"}):
+                self.assertEqual(multimodal.reranker_name(), multimodal.ORIGINAL_RERANKER)

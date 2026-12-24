@@ -4,13 +4,18 @@ from functools import cache
 import json
 import logging
 from math import isfinite
+import os
 from pathlib import Path
 from threading import Lock
 
 
 ROOT = Path(__file__).resolve().parents[2]
-RERANKER_NAME = "mmarco-mMiniLMv2-L12-H384-v1"
-RERANKER_PATH = ROOT / ".runtime" / "models" / RERANKER_NAME
+MODELS = ROOT / ".runtime" / "models"
+ORIGINAL_RERANKER = "mmarco-mMiniLMv2-L12-H384-v1"
+ADAPTED_RERANKER = "maintidoc-reranker-v1"
+# Choix par variable d'environnement : "adapte" (défaut) ou "origine". Sans poids adaptés sur le disque,
+# l'application revient au reranker d'origine. Voir docs/etape2_finetuning.md pour les mesures.
+RERANKERS = {"adapte": ADAPTED_RERANKER, "origine": ORIGINAL_RERANKER}
 RERANKER_LOCK = Lock()
 LOGGER = logging.getLogger(__name__)
 
@@ -83,22 +88,30 @@ def fuse_rankings(rankings) -> list[Candidate]:
     return [candidates[key] for key in sorted(scores, key=scores.get, reverse=True)]
 
 
+def reranker_name() -> str:
+    """Nom du reranker à utiliser : celui demandé s'il est installé, sinon le modèle d'origine."""
+    wanted = RERANKERS.get(os.environ.get("MAINTIDOC_RERANKER", "adapte").strip().lower(), ADAPTED_RERANKER)
+    return wanted if (MODELS / wanted / "model.safetensors").is_file() else ORIGINAL_RERANKER
+
+
 @cache
-def _load_reranker():
-    if not (RERANKER_PATH / "model.safetensors").is_file():
-        raise FileNotFoundError(RERANKER_PATH)
+def _load_reranker(name: str):
+    path = MODELS / name
+    if not (path / "model.safetensors").is_file():
+        raise FileNotFoundError(path)
     from sentence_transformers import CrossEncoder
 
-    return CrossEncoder(str(RERANKER_PATH), local_files_only=True, max_length=256,
+    return CrossEncoder(str(path), local_files_only=True, max_length=256,
                         model_kwargs={"use_safetensors": True})
 
 
 def rerank(query: str, fused: list[Candidate]) -> tuple[list[Candidate], str | None]:
     if not fused:
         return fused, None
+    name = reranker_name()
     try:
         with RERANKER_LOCK:
-            model = _load_reranker()
+            model = _load_reranker(name)
         pairs = [(query, candidate.passage or "Figure extraite du manuel.") for candidate in fused]
         scores = [float(score) for score in model.predict(pairs, batch_size=4, show_progress_bar=False)]
         if len(scores) != len(fused) or not all(map(isfinite, scores)):
@@ -109,4 +122,4 @@ def rerank(query: str, fused: list[Candidate]) -> tuple[list[Candidate], str | N
         LOGGER.exception("Reclassement local indisponible")
         return fused, None
     ranked = sorted(zip(scores, fused), key=lambda item: item[0], reverse=True)
-    return [candidate for _, candidate in ranked], RERANKER_NAME
+    return [candidate for _, candidate in ranked], name

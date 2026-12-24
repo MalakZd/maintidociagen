@@ -1,0 +1,708 @@
+{
+  "test": {
+    "split": "test",
+    "questions": 102,
+    "settings": {
+      "dense": {
+        "candidats_moyens": 20.0,
+        "questions_avec_un_pertinent_parmi_les_candidats": 101,
+        "metriques": {
+          "sans_reranker": {
+            "ndcg@5": 0.747,
+            "mrr@10": 0.7659,
+            "recall@5": 0.8268
+          },
+          "reranker_origine": {
+            "ndcg@5": 0.7764,
+            "mrr@10": 0.8111,
+            "recall@5": 0.8072
+          },
+          "reranker_adapte": {
+            "ndcg@5": 0.8116,
+            "mrr@10": 0.8486,
+            "recall@5": 0.8415
+          }
+        },
+        "ecarts": {
+          "ndcg@5": {
+            "adapte_moins_origine": 0.0352,
+            "ic95_adapte_moins_origine": [
+              0.0059,
+              0.0706
+            ],
+            "adapte_moins_sans": 0.0646,
+            "questions_ameliorees": 11,
+            "questions_degradees": 5
+          },
+          "mrr@10": {
+            "adapte_moins_origine": 0.0375,
+            "ic95_adapte_moins_origine": [
+              0.0039,
+              0.076
+            ],
+            "adapte_moins_sans": 0.0827,
+            "questions_ameliorees": 15,
+            "questions_degradees": 4
+          },
+          "recall@5": {
+            "adapte_moins_origine": 0.0343,
+            "ic95_adapte_moins_origine": [
+              0.0,
+              0.0735
+            ],
+            "adapte_moins_sans": 0.0147,
+            "questions_ameliorees": 5,
+            "questions_degradees": 1
+          }
+        },
+        "latence_reranking_ms": {
+          "reranker_origine": {
+            "mediane": 3900.2,
+            "p95": 4659.7
+          },
+          "reranker_adapte": {
+            "mediane": 3805.8,
+            "p95": 4589.3
+          }
+        },
+        "exemples_top3": [
+          {
+            "id": "q001",
+            "question": "Quel est le code de suivi du banc Orion ?",
+            "sans_reranker": [
+              "p2-text",
+              "p2-text",
+              "p3-text"
+            ],
+            "reranker_origine": [
+              "p2-text",
+              "p2-text",
+              "p1-text"
+            ],
+            "reranker_adapte": [
+              "p2-text",
+              "p2-text",
+              "p1-text"
+            ]
+          },
+          {
+            "id": "q002",
+            "question": "À quoi sert le code ORION-7429 ?",
+            "sans_reranker": [
+              "p2-text",
+              "p2-text",
+              "p32-table"
+            ],
+            "reranker_origine": [
+              "p2-text",
+              "p2-text",
+              "p33-table"
+            ],
+            "reranker_adapte": [
+              "p2-text",
+              "p2-text",
+              "p26-text"
+            ]
+          },
+          {
+            "id": "q003",
+            "question": "Où sont rangées les fiches du banc Orion ?",
+            "sans_reranker": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ],
+            "reranker_origine": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ],
+            "reranker_adapte": [
+              "p3-text",
+              "p3-text",
+              "p1-text"
+            ]
+          },
+          {
+            "id": "q004",
+            "question": "Qui met à jour le registre de démonstration du banc Orion ?",
+            "sans_reranker": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ],
+            "reranker_origine": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ],
+            "reranker_adapte": [
+              "p3-text",
+              "p3-text",
+              "p1-text"
+            ]
+          },
+          {
+            "id": "q005",
+            "question": "Que décrit la fiche de démonstration de l'atelier Orion ?",
+            "sans_reranker": [
+              "p3-text",
+              "p3-text",
+              "p1-text"
+            ],
+            "reranker_origine": [
+              "p1-text",
+              "p1-text",
+              "p3-text"
+            ],
+            "reranker_adapte": [
+              "p1-text",
+              "p1-text",
+              "p3-text"
+            ]
+          },
+          {
+            "id": "q006",
+            "question": "Dans quelle rubrique archive-t-on les fiches du banc Orion ?",
+            "sans_reranker": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ],
+            "reranker_origine": [
+              "p3-text",
+              "p3-text",
+              "p1-text"
+            ],
+            "reranker_adapte": [
+              "p3-text",
+              "p3-text",
+              "p1-text"
+            ]
+          },
+          {
+            "id": "q007",
+            "question": "Le document de l'atelier Orion est-il un vrai document technique ?",
+            "sans_reranker": [
+              "p1-text",
+              "p1-text",
+              "p2-text"
+            ],
+            "reranker_origine": [
+              "p1-text",
+              "p1-text",
+              "p3-text"
+            ],
+            "reranker_adapte": [
+              "p1-text",
+              "p1-text",
+              "p3-text"
+            ]
+          },
+          {
+            "id": "q112",
+            "question": "Comment le compresseur est-il livré ?",
+            "sans_reranker": [
+              "p11-text",
+              "p9-text",
+              "p5-text"
+            ],
+            "reranker_origine": [
+              "p11-text",
+              "p15-text",
+              "p14-text"
+            ],
+            "reranker_adapte": [
+              "p11-text",
+              "p14-text",
+              "p15-text"
+            ]
+          },
+          {
+            "id": "q113",
+            "question": "Que faire si le compresseur arrive endommagé ?",
+            "sans_reranker": [
+              "p30-text",
+              "p30-table",
+              "p11-text"
+            ],
+            "reranker_origine": [
+              "p9-text",
+              "p5-text",
+              "p30-text"
+            ],
+            "reranker_adapte": [
+              "p9-text",
+              "p11-text",
+              "p29-text"
+            ]
+          },
+          {
+            "id": "q114",
+            "question": "Dans quel délai signaler un dommage de transport ?",
+            "sans_reranker": [
+              "p22-text",
+              "p10-text",
+              "p58-text"
+            ],
+            "reranker_origine": [
+              "p11-text",
+              "p29-text",
+              "p22-text"
+            ],
+            "reranker_adapte": [
+              "p11-text",
+              "p29-text",
+              "p22-text"
+            ]
+          },
+          {
+            "id": "q115",
+            "question": "Le compresseur peut-il être utilisé en atmosphère saline ?",
+            "sans_reranker": [
+              "p5-text",
+              "p11-text",
+              "p14-text"
+            ],
+            "reranker_origine": [
+              "p11-text",
+              "p5-text",
+              "p15-text"
+            ],
+            "reranker_adapte": [
+              "p11-text",
+              "p5-text",
+              "p5-text"
+            ]
+          },
+          {
+            "id": "q116",
+            "question": "Sur quoi est monté le compresseur pour limiter les vibrations ?",
+            "sans_reranker": [
+              "p7-text",
+              "p6-text",
+              "p5-text"
+            ],
+            "reranker_origine": [
+              "p11-text",
+              "p7-text",
+              "p6-text"
+            ],
+            "reranker_adapte": [
+              "p11-text",
+              "p7-text",
+              "p6-text"
+            ]
+          },
+          {
+            "id": "q117",
+            "question": "Quel diamètre de tuyau faut-il pour aspirer l'air frais à distance ?",
+            "sans_reranker": [
+              "p12-text",
+              "p12-text",
+              "p11-text"
+            ],
+            "reranker_origine": [
+              "p11-table",
+              "p12-text",
+              "p40-table"
+            ],
+            "reranker_adapte": [
+              "p12-text",
+              "p11-text",
+              "p11-table"
+            ]
+          },
+          {
+            "id": "q118",
+            "question": "Comment installer le compresseur à l'air libre ?",
+            "sans_reranker": [
+              "p11-text",
+              "p13-text",
+              "p11-text"
+            ],
+            "reranker_origine": [
+              "p13-text",
+              "p5-text",
+              "p13-text"
+            ],
+            "reranker_adapte": [
+              "p13-text",
+              "p5-text",
+              "p11-text"
+            ]
+          },
+          {
+            "id": "q119",
+            "question": "Quelles sont les conditions minimales d'une pièce fermée pour le compresseur ?",
+            "sans_reranker": [
+              "p11-text",
+              "p5-text",
+              "p9-text"
+            ],
+            "reranker_origine": [
+              "p11-text",
+              "p12-text",
+              "p5-text"
+            ],
+            "reranker_adapte": [
+              "p11-text",
+              "p12-text",
+              "p5-text"
+            ]
+          }
+        ]
+      },
+      "pipeline": {
+        "candidats_moyens": 13.5,
+        "questions_avec_un_pertinent_parmi_les_candidats": 93,
+        "metriques": {
+          "sans_reranker": {
+            "ndcg@5": 0.5865,
+            "mrr@10": 0.5576,
+            "recall@5": 0.768
+          },
+          "reranker_origine": {
+            "ndcg@5": 0.7453,
+            "mrr@10": 0.7721,
+            "recall@5": 0.7925
+          },
+          "reranker_adapte": {
+            "ndcg@5": 0.7967,
+            "mrr@10": 0.8235,
+            "recall@5": 0.835
+          }
+        },
+        "ecarts": {
+          "ndcg@5": {
+            "adapte_moins_origine": 0.0514,
+            "ic95_adapte_moins_origine": [
+              0.0219,
+              0.0871
+            ],
+            "adapte_moins_sans": 0.2103,
+            "questions_ameliorees": 15,
+            "questions_degradees": 3
+          },
+          "mrr@10": {
+            "adapte_moins_origine": 0.0514,
+            "ic95_adapte_moins_origine": [
+              0.0179,
+              0.0929
+            ],
+            "adapte_moins_sans": 0.2659,
+            "questions_ameliorees": 14,
+            "questions_degradees": 3
+          },
+          "recall@5": {
+            "adapte_moins_origine": 0.0425,
+            "ic95_adapte_moins_origine": [
+              0.0114,
+              0.0801
+            ],
+            "adapte_moins_sans": 0.067,
+            "questions_ameliorees": 6,
+            "questions_degradees": 0
+          }
+        },
+        "latence_reranking_ms": {
+          "reranker_origine": {
+            "mediane": 2756.6,
+            "p95": 3409.1
+          },
+          "reranker_adapte": {
+            "mediane": 2671.5,
+            "p95": 3617.6
+          }
+        },
+        "exemples_top3": [
+          {
+            "id": "q001",
+            "question": "Quel est le code de suivi du banc Orion ?",
+            "sans_reranker": [
+              "p52-image",
+              "p2-text",
+              "p26-table"
+            ],
+            "reranker_origine": [
+              "p2-text",
+              "p2-text",
+              "p3-text"
+            ],
+            "reranker_adapte": [
+              "p2-text",
+              "p2-text",
+              "p3-text"
+            ]
+          },
+          {
+            "id": "q002",
+            "question": "À quoi sert le code ORION-7429 ?",
+            "sans_reranker": [
+              "p2-text",
+              "p32-table",
+              "p44-image"
+            ],
+            "reranker_origine": [
+              "p2-text",
+              "p2-text",
+              "p39-image"
+            ],
+            "reranker_adapte": [
+              "p2-text",
+              "p2-text",
+              "p39-image"
+            ]
+          },
+          {
+            "id": "q003",
+            "question": "Où sont rangées les fiches du banc Orion ?",
+            "sans_reranker": [
+              "p52-image",
+              "p3-text",
+              "p51-table"
+            ],
+            "reranker_origine": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ],
+            "reranker_adapte": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ]
+          },
+          {
+            "id": "q004",
+            "question": "Qui met à jour le registre de démonstration du banc Orion ?",
+            "sans_reranker": [
+              "p3-text",
+              "p54-table",
+              "p41-image"
+            ],
+            "reranker_origine": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ],
+            "reranker_adapte": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ]
+          },
+          {
+            "id": "q005",
+            "question": "Que décrit la fiche de démonstration de l'atelier Orion ?",
+            "sans_reranker": [
+              "p3-text",
+              "p54-table",
+              "p11-image"
+            ],
+            "reranker_origine": [
+              "p1-text",
+              "p1-text",
+              "p3-text"
+            ],
+            "reranker_adapte": [
+              "p1-text",
+              "p1-text",
+              "p3-text"
+            ]
+          },
+          {
+            "id": "q006",
+            "question": "Dans quelle rubrique archive-t-on les fiches du banc Orion ?",
+            "sans_reranker": [
+              "p52-image",
+              "p3-text",
+              "p32-table"
+            ],
+            "reranker_origine": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ],
+            "reranker_adapte": [
+              "p3-text",
+              "p3-text",
+              "p2-text"
+            ]
+          },
+          {
+            "id": "q007",
+            "question": "Le document de l'atelier Orion est-il un vrai document technique ?",
+            "sans_reranker": [
+              "p1-text",
+              "p57-table",
+              "p11-image"
+            ],
+            "reranker_origine": [
+              "p1-text",
+              "p1-text",
+              "p2-text"
+            ],
+            "reranker_adapte": [
+              "p1-text",
+              "p1-text",
+              "p2-text"
+            ]
+          },
+          {
+            "id": "q112",
+            "question": "Comment le compresseur est-il livré ?",
+            "sans_reranker": [
+              "p23-image",
+              "p11-text",
+              "p30-table"
+            ],
+            "reranker_origine": [
+              "p11-text",
+              "p9-text",
+              "p5-text"
+            ],
+            "reranker_adapte": [
+              "p11-text",
+              "p9-text",
+              "p5-text"
+            ]
+          },
+          {
+            "id": "q113",
+            "question": "Que faire si le compresseur arrive endommagé ?",
+            "sans_reranker": [
+              "p30-text",
+              "p30-table",
+              "p40-image"
+            ],
+            "reranker_origine": [
+              "p30-text",
+              "p13-text",
+              "p11-text"
+            ],
+            "reranker_adapte": [
+              "p11-text",
+              "p30-text",
+              "p21-text"
+            ]
+          },
+          {
+            "id": "q114",
+            "question": "Dans quel délai signaler un dommage de transport ?",
+            "sans_reranker": [
+              "p22-text",
+              "p59-table",
+              "p19-image"
+            ],
+            "reranker_origine": [
+              "p22-text",
+              "p19-image",
+              "p53-table"
+            ],
+            "reranker_adapte": [
+              "p22-text",
+              "p19-image",
+              "p41-image"
+            ]
+          },
+          {
+            "id": "q115",
+            "question": "Le compresseur peut-il être utilisé en atmosphère saline ?",
+            "sans_reranker": [
+              "p14-image",
+              "p5-text",
+              "p8-table"
+            ],
+            "reranker_origine": [
+              "p9-text",
+              "p5-text",
+              "p11-text"
+            ],
+            "reranker_adapte": [
+              "p5-text",
+              "p11-text",
+              "p9-text"
+            ]
+          },
+          {
+            "id": "q116",
+            "question": "Sur quoi est monté le compresseur pour limiter les vibrations ?",
+            "sans_reranker": [
+              "p23-image",
+              "p7-text",
+              "p30-table"
+            ],
+            "reranker_origine": [
+              "p7-text",
+              "p6-text",
+              "p46-image"
+            ],
+            "reranker_adapte": [
+              "p7-text",
+              "p6-text",
+              "p8-table"
+            ]
+          },
+          {
+            "id": "q117",
+            "question": "Quel diamètre de tuyau faut-il pour aspirer l'air frais à distance ?",
+            "sans_reranker": [
+              "p12-text",
+              "p11-table",
+              "p14-image"
+            ],
+            "reranker_origine": [
+              "p11-table",
+              "p12-text",
+              "p11-text"
+            ],
+            "reranker_adapte": [
+              "p12-text",
+              "p11-table",
+              "p11-text"
+            ]
+          },
+          {
+            "id": "q118",
+            "question": "Comment installer le compresseur à l'air libre ?",
+            "sans_reranker": [
+              "p14-image",
+              "p11-text",
+              "p30-table"
+            ],
+            "reranker_origine": [
+              "p13-text",
+              "p13-text",
+              "p11-text"
+            ],
+            "reranker_adapte": [
+              "p13-text",
+              "p11-text",
+              "p13-text"
+            ]
+          },
+          {
+            "id": "q119",
+            "question": "Quelles sont les conditions minimales d'une pièce fermée pour le compresseur ?",
+            "sans_reranker": [
+              "p11-text",
+              "p30-table",
+              "p14-image"
+            ],
+            "reranker_origine": [
+              "p11-text",
+              "p12-text",
+              "p5-text"
+            ],
+            "reranker_adapte": [
+              "p11-text",
+              "p12-text",
+              "p5-text"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
