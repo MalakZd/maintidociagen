@@ -10,7 +10,7 @@ Cette étape rend MAINTiDOC accessible depuis Telegram. Toutes les demandes du b
 | L4.4 Tests et scénarios de sécurité | [Tests API](../tests/test_stage4_api.py), [tests du bot](../tests/test_stage4_bot.py), [150 scénarios](../data/evaluation/scenarios.jsonl) |
 | L4.5 Évaluation et performances | [Rapport](evaluation_etape4.md), [données](evaluation_etape4.json) |
 | L4.6 Documentation | Ce document, [guide du technicien](guide_utilisateur.md) |
-| L4.7 Démonstration | Scénario en fin de document |
+| L4.7 Démonstration | [Captures Telegram](demonstration_etape4.md) et scénario en fin de document |
 
 ## Architecture
 

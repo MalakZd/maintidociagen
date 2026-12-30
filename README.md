@@ -8,6 +8,7 @@ Assistant documentaire de maintenance : recherche dans un manuel, réponses sour
 - [Étape 3 : architecture, installation, tests et scénario de démonstration](docs/etape3.md)
 - [Étape 4 : bot, API, sécurité, limites et démonstration](docs/etape4.md)
 - [Étape 4 : rapport d’évaluation](docs/evaluation_etape4.md)
+- [Étape 4 : démonstration sur Telegram, captures](docs/demonstration_etape4.md)
 
 ## Démarrage rapide avec Docker
 
