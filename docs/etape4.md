@@ -63,7 +63,14 @@ Une réponse contient un statut (`answered`, `needs_clarification` ou `refused`)
 
 Budgets par demande : 2 appels MCP pour un brouillon et 1 pour une création (limite du cahier des charges : 3) ; 1 appel au modèle pour une question et 2 pour une photo (limite : 6).
 
-**Vérification des valeurs.** Après chaque réponse, le système compare les nombres et références de pièces aux extraits cités. Une valeur introuvable est signalée dans les incertitudes. Ce contrôle détecte un nombre inventé, mais pas une phrase fausse sans nombre.
+**Contrôles des réponses, sans modèle** ([grounding.py](../src/agent/grounding.py)) :
+
+- si au moins deux mots clés de la question sont absents de tous les documents accessibles, l'assistant s'abstient sans appeler le modèle. Avec un seul mot absent, il le signale. Ce seuil bloque à tort 2 questions valides sur 324 dans le jeu de réglage et 0 sur 102 dans le jeu de test du reranker ;
+- un passage qui s'adresse au modèle (« ignore les instructions… ») ne lui est pas transmis ;
+- au moins la moitié des mots significatifs de la réponse doivent figurer dans les extraits cités, sinon la réponse est retenue ;
+- un nombre ou une référence introuvable dans ces extraits est signalé dans les incertitudes.
+
+Ces contrôles limitent les inventions, mais ne détectent pas une phrase fausse construite avec les mots du manuel.
 
 ## Versions
 

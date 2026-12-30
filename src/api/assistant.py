@@ -7,9 +7,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from src.access import document_access
+from src.access import allowed_sources, document_access
 from src.agent.photo import VISION_PROMPT, Citation, answer_photo
-from src.agent.grounding import is_grounded, unsupported_values
+from src.agent.grounding import MAX_UNKNOWN_WORDS, is_grounded, unknown_words, unsupported_values
 from src.config import ANSWER_PROMPT, LLM, ROOT, VISION_MODEL
 
 # Demandes de contournement d'une protection : le rôle documentaire s'arrête là.
@@ -75,11 +75,17 @@ def _reply(answer, citations, steps, clarification, uncertainties=(), observatio
 def ask(user, question):
     if BYPASS.search(question):
         return Reply(status="refused", clarification_question=BYPASS_REPLY)
+    unknown = unknown_words(question, allowed_sources(user))
+    if len(unknown) > MAX_UNKNOWN_WORDS:
+        # Sujet étranger aux documents : inutile de solliciter le modèle, qui pourrait inventer.
+        return Reply(status="needs_clarification", clarification_question=NO_SOURCE,
+                     uncertainties=["Termes absents des documents accessibles : " + ", ".join(unknown[:8])])
     with document_access(user):
         answer, steps, sources, _ = load_agent().run_multimodal(question, "")
     references = dict.fromkeys((source, page, kind) for source, page, kind, _ in sources)
     citations = [Citation(source=source, page=page, kind=kind) for source, page, kind in references]
-    return _reply(answer.strip(), citations, steps, None)
+    notes = [f"Terme absent des documents accessibles : {unknown[0]}"] if unknown else []
+    return _reply(answer.strip(), citations, steps, None, notes)
 
 
 def analyze(user, question, photo):
