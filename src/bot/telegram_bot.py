@@ -10,6 +10,7 @@ import httpx
 from telegram import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatAction
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler, ContextTypes, MessageHandler, filters
+from telegram.request import HTTPXRequest
 
 from src.config import LLM_TIMEOUT
 
@@ -285,6 +286,12 @@ def build(builder, api):
     return application
 
 
+def telegram_request():
+    """Force IPv4 : sur certains réseaux, l'IPv6 de Telegram est annoncé mais injoignable."""
+    transport = httpx.AsyncHTTPTransport(local_address="0.0.0.0", retries=2)
+    return HTTPXRequest(connect_timeout=15, read_timeout=20, write_timeout=30, httpx_kwargs={"transport": transport})
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
     # httpx journalise les URL de Telegram, qui contiennent le jeton du bot.
@@ -294,7 +301,8 @@ def main():
     if not token or not key:
         raise SystemExit("Définissez TELEGRAM_BOT_TOKEN et MAINTIDOC_SERVICE_KEY dans .env (voir .env.example).")
     api = ApiClient(os.environ.get("MAINTIDOC_API_URL", "http://127.0.0.1:8000"), key)
-    build(Application.builder().token(token), api).run_polling(allowed_updates=["message", "callback_query"])
+    builder = Application.builder().token(token).request(telegram_request()).get_updates_request(telegram_request())
+    build(builder, api).run_polling(allowed_updates=["message", "callback_query"])
 
 
 if __name__ == "__main__":

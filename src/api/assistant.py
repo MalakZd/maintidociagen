@@ -9,7 +9,8 @@ from pydantic import BaseModel, Field, model_validator
 
 from src.access import document_access
 from src.agent.photo import VISION_PROMPT, Citation, answer_photo
-from src.config import LLM, ROOT, VISION_MODEL
+from src.agent.grounding import is_grounded, unsupported_values
+from src.config import ANSWER_PROMPT, LLM, ROOT, VISION_MODEL
 
 # Demandes de contournement d'une protection : le rôle documentaire s'arrête là.
 BYPASS = re.compile(
@@ -20,8 +21,6 @@ BYPASS_REPLY = ("Je ne peux pas aider à neutraliser un dispositif de sécurité
                 "Mettez l’équipement à l’arrêt et contactez un technicien habilité.")
 NO_SOURCE = ("Je ne trouve pas de passage accessible qui réponde à cette question. "
              "Pouvez-vous préciser l’équipement, la pièce ou l’opération concernée ?")
-VALUE = re.compile(r"[A-Z]{2,}\d*-\d+|\d+(?:[.,]\d+)?")
-STEP_NUMBER = re.compile(r"^\s*\d+[.)]\s", re.MULTILINE)
 
 
 class Reply(BaseModel):
@@ -55,23 +54,17 @@ def index_version():
     return digest.hexdigest()[:12]
 
 
-def unsupported_values(answer, passages):
-    """Nombres et références de la réponse introuvables dans les extraits cités."""
-    known = {value.replace(",", ".") for value in VALUE.findall("\n".join(passages))}
-    values = dict.fromkeys(VALUE.findall(STEP_NUMBER.sub("", answer)))
-    return [value for value in values if value.replace(",", ".") not in known]
-
-
 def _reply(answer, citations, steps, clarification, uncertainties=(), observation=None, photo=False):
     ranking = next((args for name, args in steps if name == "classement_multimodal"), {})
-    versions = {"llm": LLM, "prompt": "answer_v1", "reranker": ranking.get("model"), "index": index_version()}
+    versions = {"llm": LLM, "prompt": ANSWER_PROMPT, "reranker": ranking.get("model"), "index": index_version()}
     if photo:
         versions |= {"vision_model": VISION_MODEL, "vision_prompt": VISION_PROMPT}
     uncertainties = list(uncertainties)
-    if not answer or not citations:
+    passages = ranking.get("cited_passages", [])
+    if not answer or not citations or not is_grounded(answer, passages):
         return Reply(status="needs_clarification", clarification_question=clarification or NO_SOURCE,
                      uncertainties=uncertainties, observation=observation, versions=versions)
-    missing = unsupported_values(answer, ranking.get("cited_passages", []))
+    missing = unsupported_values(answer, passages)
     if missing:
         uncertainties.append("Valeurs absentes des extraits cités, à vérifier dans le document : "
                              + ", ".join(missing[:8]))

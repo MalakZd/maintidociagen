@@ -38,6 +38,7 @@ VISION_MODEL = os.environ.get("MAINTIDOC_VISION_MODEL", "qwen3.5:latest")
 # Sans GPU, un appel au modèle dure souvent plus d'une minute. Avec un GPU, viser 60 s.
 LLM_TIMEOUT = number("MAINTIDOC_LLM_TIMEOUT", 420)
 LLM_MAX_TOKENS = number("MAINTIDOC_LLM_MAX_TOKENS", 700)
+ANSWER_PROMPT = os.environ.get("MAINTIDOC_ANSWER_PROMPT", "answer_v2")
 
 
 @cache

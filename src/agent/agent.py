@@ -21,9 +21,9 @@ if not __package__:
         sys.path.insert(0, root)
 
 from src.access import ALLOWED_SOURCES
-from src.config import DB, LLM, LLM_MAX_TOKENS, LLM_TIMEOUT, OLLAMA_URL, load_prompt
+from src.agent.grounding import addresses_model
+from src.config import ANSWER_PROMPT, DB, LLM, LLM_MAX_TOKENS, LLM_TIMEOUT, OLLAMA_URL, load_prompt
 
-ANSWER_PROMPT = "answer_v1"
 MAX_STEPS = 2
 MIN_INDEX_SCORE = 0.40
 PHOTO_CONTEXT_SIZE = 5
@@ -174,7 +174,8 @@ def run_multimodal(question: str, visual_context: str):
         ],
     })]
 
-    selected = ranked[:PHOTO_CONTEXT_SIZE]
+    # Un passage qui s'adresse au modèle n'est pas une documentation : il ne lui est pas transmis.
+    selected = [candidate for candidate in ranked if not addresses_model(candidate.passage)][:PHOTO_CONTEXT_SIZE]
     if not selected:
         return "", steps, [], []
     evidence = [
