@@ -71,7 +71,7 @@ def render():
     state = workflow.snapshot()
     if state.get("draft"):
         draft = state["draft"]
-        st.subheader("Brouillon à valider")
+        st.subheader("Brouillon du ticket")
         st.caption(f"Équipement : {draft['equipment_id']} · Auteur de la validation : {workflow.client.user}")
         st.text(draft["title"])
         st.text(draft["description"])
@@ -79,7 +79,10 @@ def render():
             st.warning("Des tickets sont déjà ouverts pour cet équipement. Vérifiez leur contenu avant d’approuver une nouvelle demande.")
     status = state.get("status")
     if status in {"awaiting_approval", "approved"}:
-        st.warning("Workflow suspendu : aucune création sans votre validation explicite.")
+        if status == "awaiting_approval":
+            st.warning("Le brouillon attend votre validation avant la création du ticket.")
+        else:
+            st.warning("Votre approbation est enregistrée. Réessayez pour obtenir la confirmation du serveur.")
         with st.form("approve_" + workflow.config["configurable"]["thread_id"]):
             confirmed = st.checkbox("J’ai relu le contenu exact ci-dessus et j’autorise la création de ce ticket simulé.")
             approve = st.form_submit_button("Approuver et créer le ticket" if status == "awaiting_approval" else "Réessayer la création approuvée", type="primary")
@@ -91,10 +94,13 @@ def render():
                 try:
                     with st.spinner("Validation et traitement par le serveur MCP…"):
                         workflow.decide(approve, fingerprint(state["draft"]))
-                    st.session_state.pop("maintenance_data", None)
+                    if approve:
+                        st.session_state.pop("maintenance_data", None)
                     st.rerun()
                 except Exception:
-                    st.error("Création non confirmée : vérifiez vos droits ou réessayez. Une reprise utilise la même approbation pour éviter un doublon.")
+                    if status == "awaiting_approval" and workflow.snapshot().get("status") == "approved":
+                        st.rerun()
+                    st.error("Action non confirmée. Vérifiez les droits du compte et la disponibilité du service MCP, puis réessayez.")
     elif status == "created":
         st.success(f"Ticket simulé créé : {state['ticket']['id']}")
         st.json(state["ticket"])

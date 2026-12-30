@@ -75,7 +75,7 @@ Les données et secrets de démonstration sont conservés sous `.runtime/mainten
 ## Démonstration et captures pour le rendu
 
 1. **Consultation MCP** : cliquer sur « Actualiser les données de maintenance ». Capturer les deux interventions fictives et la liste des tickets ouverts.
-2. **Préparation** : saisir le titre « Contrôle du panneau de commande » et le signalement « Un voyant orange est visible sur le panneau. Consulter l’historique et préparer une demande de contrôle. » Cliquer sur « Préparer le brouillon ».
+2. **Préparation** : saisir le titre « Contrôle du panneau de commande » et le signalement « Un voyant orange est visible sur le panneau. Consulter l’historique et préparer une demande de contrôle. » Cliquer sur « Préparer le brouillon ». Si ce scénario a déjà servi, ajouter un repère inédit au titre pour vérifier la création d’un nouveau ticket.
 3. **Interruption** : capturer le brouillon complet, l’état `awaiting_approval` et la trace. Vérifier que la liste des tickets n’a pas changé.
 4. **Refus** : cliquer sur « Refuser le brouillon ». Capturer l’état `cancelled` et l’absence de nouveau ticket.
 5. **Validation** : préparer de nouveau un brouillon, relire le contenu, cocher la confirmation et cliquer sur « Approuver et créer le ticket ». Capturer l’identifiant, l’état `created` et la trace incluant `create_ticket`.
