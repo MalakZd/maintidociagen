@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!requirements-bot.txt
+!config
+!prompts
+!src
+!data/pdfs
+!data/extracted
+**/__pycache__
+**/*.pyc

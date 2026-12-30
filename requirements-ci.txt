@@ -1,0 +1,14 @@
+# Tests sans modèle ni base vectorielle.
+fastapi==0.170.5
+python-multipart==0.0.33
+httpx==0.28.1
+pydantic==2.14.3
+PyYAML==6.0.3
+pymupdf==2.0
+pillow==13.0.0
+ollama==0.6.3
+langgraph==1.2.25
+mcp==2.3.0
+numpy==2.5.4
+-r requirements-bot.txt
+httpx2==2.16.0

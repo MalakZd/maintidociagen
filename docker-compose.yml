@@ -1,3 +1,28 @@
+name: maintidoc
+
+x-app: &app
+  build: {context: ., target: app}
+  image: maintidoc-app:4.0
+  restart: unless-stopped
+  env_file: [{path: .env, required: true}]
+  environment: &app-env
+    TELEGRAM_BOT_TOKEN: ""   # l'API n'a pas besoin du jeton
+    MAINTIDOC_RUNTIME: /data
+    MAINTIDOC_DB_HOST: postgres
+    MAINTIDOC_DB_PORT: "5432"
+    MAINTIDOC_OLLAMA_URL: ${MAINTIDOC_OLLAMA_URL_DOCKER:-http://host.docker.internal:11434}
+    HF_HUB_OFFLINE: "1"
+    HF_HOME: /models/huggingface
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  volumes: &app-volumes
+    - appdata:/data
+    - ./.runtime/models:/app/.runtime/models:ro
+    - ${HF_CACHE:?Indiquez HF_CACHE dans .env}:/models/huggingface:ro
+  depends_on:
+    postgres: {condition: service_healthy}
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
 services:
   postgres:
     image: pgvector/pgvector:pg16
@@ -5,9 +30,44 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: maintidoc
-      POSTGRES_PASSWORD: change_me
+      POSTGRES_PASSWORD: ${MAINTIDOC_DB_PASSWORD:?Indiquez MAINTIDOC_DB_PASSWORD dans .env}
       POSTGRES_DB: maintidoc
-    ports: ["5433:5432"]
+    ports: ["127.0.0.1:5433:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maintidoc -d maintidoc"]
+      interval: 10s
+      retries: 6
+
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 15s
+      start_period: 60s
+
+  web:
+    <<: *app
+    profiles: [web]
+    command: ["python", "-m", "streamlit", "run", "src/app/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--browser.gatherUsageStats=false"]
+    ports: ["127.0.0.1:8501:8501"]
+
+  bot:
+    build: {context: ., target: bot}
+    image: maintidoc-bot:4.0
+    profiles: [bot]
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      MAINTIDOC_SERVICE_KEY: ${MAINTIDOC_SERVICE_KEY:?Indiquez MAINTIDOC_SERVICE_KEY dans .env}
+      MAINTIDOC_API_URL: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
 volumes:
   pgdata:
+  appdata:

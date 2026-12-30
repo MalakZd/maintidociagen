@@ -8,8 +8,10 @@ from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
-ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_HOME = ROOT / ".runtime" / "maintenance"
+from src.config import ROOT, RUNTIME
+
+
+DEFAULT_HOME = RUNTIME / "maintenance"
 
 
 def fingerprint(draft):
