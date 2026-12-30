@@ -17,6 +17,7 @@ La mémoire est la principale contrainte. BGE-M3, CLIP et le reranker occupent p
 ollama pull qwen3.5
 hf download BAAI/bge-m3
 hf download sentence-transformers/clip-ViT-B-32-multilingual-v1
+hf download sentence-transformers/clip-ViT-B-32
 ```
 
 Le téléchargement du reranker est décrit dans le [README](../README.md).

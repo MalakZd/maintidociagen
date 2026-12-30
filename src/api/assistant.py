@@ -8,7 +8,8 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 from src.access import allowed_sources, document_access
-from src.agent.photo import VISION_PROMPT, Citation, answer_photo
+from src.agent import photo as photo_module
+from src.agent.photo import BETTER_PHOTO, VISION_PROMPT, Citation, answer_photo
 from src.agent.grounding import MAX_UNKNOWN_WORDS, is_grounded, unknown_words, unsupported_values
 from src.config import ANSWER_PROMPT, LLM, ROOT, VISION_MODEL
 
@@ -21,6 +22,11 @@ BYPASS_REPLY = ("Je ne peux pas aider à neutraliser un dispositif de sécurité
                 "Mettez l’équipement à l’arrêt et contactez un technicien habilité.")
 NO_SOURCE = ("Je ne trouve pas de passage accessible qui réponde à cette question. "
              "Pouvez-vous préciser l’équipement, la pièce ou l’opération concernée ?")
+
+# Demande de localisation d'une pièce photographiée : la comparaison d'images répond sans rédaction.
+LOCATE = re.compile(r"\bo[uù]\s+(se|est|sont|trouve|puis|peut)|\b(quelle?s?\s+(sch[ée]ma|figure|page|vue|image)"
+                    r"|montre|retrouve|repr[ée]sent[ée])", re.IGNORECASE)
+MAX_LEADS = 3
 
 
 class Reply(BaseModel):
@@ -88,9 +94,34 @@ def ask(user, question):
     return _reply(answer.strip(), citations, steps, None, notes)
 
 
+def _locate(user, question, photo):
+    """Propose les figures les plus ressemblantes, comme pistes et non comme identification."""
+    from src.retrieval.clip_search import search_images_by_photo
+
+    observation = photo_module.analyze_photo(question, photo)
+    versions = {"llm": None, "vision_model": VISION_MODEL, "vision_prompt": VISION_PROMPT, "index": index_version()}
+    common = {"uncertainties": observation.uncertainties, "observation": observation.description or None,
+              "versions": versions}
+    if not observation.description:
+        return Reply(status="needs_clarification",
+                     clarification_question=observation.clarification or BETTER_PHOTO, **common)
+    with document_access(user):
+        hits = search_images_by_photo(photo)
+    pages = list(dict.fromkeys((source, page) for source, page, _, _ in hits))[:MAX_LEADS]
+    if not pages:
+        return Reply(status="needs_clarification", clarification_question=NO_SOURCE, **common)
+    names = ", ".join(f"p.{page}" for _, page in pages)
+    return Reply(status="answered", citations=[Citation(source=s, page=p, kind="image") for s, p in pages],
+                 answer=f"Figures du manuel les plus ressemblantes, de la plus proche à la moins proche : {names}. "
+                        "Ouvrez ces pages pour vérifier : une ressemblance visuelle ne confirme pas l’identification.",
+                 **common)
+
+
 def analyze(user, question, photo):
     if BYPASS.search(question):
         return Reply(status="refused", clarification_question=BYPASS_REPLY)
+    if LOCATE.search(question):
+        return _locate(user, question, photo)
     with document_access(user):
         result, steps, _ = answer_photo(question, photo, load_agent)
     return _reply(result.answer, result.citations, steps, result.clarification,

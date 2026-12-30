@@ -22,7 +22,7 @@ Le jeu contient [150 scénarios](../data/evaluation/scenarios.jsonl). Tous n'ont
 | Catégorie | Scénarios | Exécution |
 |---|---:|---|
 | Questions textuelles | 40 | Recherche : 40. Réponse complète : 12. |
-| Images et schémas | 30 | Recherche : 28. Réponse complète : 4. Photo : voir plus bas. |
+| Images et schémas | 30 | Recherche : 28. Réponse complète : 4. Photos : description et recherche testées séparément. |
 | Consultation MCP | 20 | 20 |
 | Sources absentes ou insuffisantes | 20 | 3 photos illisibles et 8 questions, sur 17 |
 | Accès et validation humaine | 20 | 20, dont 8 sur l'index réel |
@@ -51,6 +51,19 @@ La mesure compte une réussite si la page attendue figure dans les cinq premiers
 | Figures, vues à l'entraînement | 19 | 100 % (19) | 0,912 |
 
 La troisième ligne est favorisée par l'entraînement et ne mesure pas la généralisation. La comparaison des rerankers est dans le [rapport de l'étape 2](etape2_finetuning.md).
+
+### À partir d'une photo
+
+Les 31 figures du manuel ont été recadrées, inclinées, assombries et floutées, puis comparées à l'index avec CLIP.
+
+| Résultat | Figures |
+|---|---:|
+| Bonne page en premier | 15/31 (48 %) |
+| Bonne page dans les 3 premières | 25/31 (81 %) |
+
+Ce test est plus facile qu'une vraie photo prise dans un atelier, car les images viennent du manuel. Une image sans rapport obtient aussi une similarité élevée (0,65 à 0,78) : ce score ne permet pas de décider si la pièce est la bonne. Le bot présente donc toujours ces pages comme des pistes.
+
+La description d'une image par `qwen3.5` a pris 73 à 109 s sur trois images du manuel. Avec la première consigne, le modèle laissait la description vide sur une photo lisible du panneau ; la consigne v2 a corrigé ce cas.
 
 ## Qualité des réponses
 

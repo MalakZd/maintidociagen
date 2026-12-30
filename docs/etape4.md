@@ -63,6 +63,8 @@ Une réponse contient un statut (`answered`, `needs_clarification` ou `refused`)
 
 Budgets par demande : 2 appels MCP pour un brouillon et 1 pour une création (limite du cahier des charges : 3) ; 1 appel au modèle pour une question et 2 pour une photo (limite : 6).
 
+**Photos.** Le modèle de vision décrit d'abord la photo. S'il n'y reconnaît rien, le bot demande une meilleure photo. Pour une question de localisation (« Où se trouve ce panneau ? »), CLIP compare ensuite la photo aux figures du manuel et le bot propose jusqu'à trois pages, présentées comme des pistes. Pour les autres questions, la description sert à la recherche et le modèle de langage rédige la réponse.
+
 **Contrôles des réponses, sans modèle** ([grounding.py](../src/agent/grounding.py)) :
 
 - si au moins deux mots clés de la question sont absents de tous les documents accessibles, l'assistant s'abstient sans appeler le modèle. Avec un seul mot absent, il le signale. Ce seuil bloque à tort 2 questions valides sur 324 dans le jeu de réglage et 0 sur 102 dans le jeu de test du reranker ;
@@ -79,7 +81,7 @@ Les prompts sont dans [prompts/](../prompts) avec un numéro de version. Le gaba
 La CI GitHub lance les tests sans modèle et recherche des secrets dans l'historique. Les mesures peuvent être enregistrées dans MLflow :
 
 ```powershell
-pip install mlflow-skinny sqlalchemy alembic pandas
+pip install mlflow-skinny==3.19.0 sqlalchemy==2.1.10 alembic==1.20.1 pandas==3.1.2
 python -m src.evaluation.log_mlflow
 ```
 

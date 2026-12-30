@@ -11,7 +11,7 @@ from src.config import LLM_TIMEOUT, OLLAMA_URL, VISION_MODEL, load_prompt
 
 MAX_PHOTO_MB = 10
 MAX_PHOTO_PIXELS = 40_000_000
-VISION_PROMPT = "visual_analysis_v1"
+VISION_PROMPT = "visual_analysis_v2"
 BETTER_PHOTO = "Peux-tu envoyer une photo nette de l’équipement, prise de face et bien éclairée ?"
 
 
