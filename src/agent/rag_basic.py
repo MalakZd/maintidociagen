@@ -1,5 +1,9 @@
 import sys
+from pathlib import Path
 import ollama
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.config import DB
 from llama_index.core import VectorStoreIndex, Settings
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.vector_stores.postgres import PGVectorStore
@@ -11,9 +15,7 @@ Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-m3")
 Settings.llm = None
 
 vs = PGVectorStore.from_params(
-    database="maintidoc", host="127.0.0.1", port=5433,
-    user="maintidoc", password="change_me",
-    table_name="maintidoc_text", embed_dim=1024)
+    **DB, table_name="maintidoc_text", embed_dim=1024)
 retriever = VectorStoreIndex.from_vector_store(vs).as_retriever(similarity_top_k=TOP_K)
 
 SYSTEM = """Tu es MAINTiDOC, assistant documentaire pour techniciens de maintenance.

@@ -6,10 +6,12 @@ from ollama import Client
 from PIL import Image, ImageOps
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+from src.config import LLM_TIMEOUT, OLLAMA_URL, VISION_MODEL, load_prompt
+
 
 MAX_PHOTO_MB = 10
 MAX_PHOTO_PIXELS = 40_000_000
-VISION_MODEL = "qwen3.5:latest"
+VISION_PROMPT = "visual_analysis_v1"
 BETTER_PHOTO = "Peux-tu envoyer une photo nette de l’équipement, prise de face et bien éclairée ?"
 
 
@@ -66,18 +68,10 @@ def analyze_photo(question: str, content: bytes) -> PhotoObservation:
 
     jpeg = BytesIO()
     image.save(jpeg, format="JPEG", quality=90)
-    reply = Client(host="http://127.0.0.1:11434", timeout=420).chat(
+    reply = Client(host=OLLAMA_URL, timeout=LLM_TIMEOUT).chat(
         model=VISION_MODEL,
         messages=[
-            {"role": "system", "content": (
-                "Analyse la photo d’équipement pour guider une recherche documentaire. "
-                "Écris en français, au maximum 45 mots au total. Décris les pièces reconnaissables. "
-                "Laisse description vide si aucune pièce n’est identifiable. "
-                "Liste les détails importants qui sont illisibles. Si la pièce visée est reconnaissable, "
-                "clarification vaut null, même si sa référence est illisible. Sinon demande dans "
-                "clarification une vue précise ou la référence de l’équipement. "
-                "Évite tout diagnostic, consigne technique ou référence de manuel."
-            )},
+            {"role": "system", "content": load_prompt(VISION_PROMPT)["system"]},
             {"role": "user", "content": question, "images": [jpeg.getvalue()]},
         ],
         format=PhotoObservation.model_json_schema(),

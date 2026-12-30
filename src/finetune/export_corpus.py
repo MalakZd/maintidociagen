@@ -9,10 +9,11 @@ from pathlib import Path
 import numpy as np
 import psycopg2
 
+from src.config import DB
+
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS = ROOT / "data" / "reranker" / "corpus.jsonl"
 EMBEDDINGS = ROOT / ".runtime" / "reranker" / "corpus_embeddings.npy"
-DB = dict(host="127.0.0.1", port=5433, user="maintidoc", password="change_me", dbname="maintidoc")
 
 
 def main():

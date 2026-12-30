@@ -1,0 +1,16 @@
+id: ticket_draft
+version: 1
+description: Gabarit déterministe du brouillon de ticket, sans appel au modèle.
+template: |-
+  Signalement utilisateur (non vérifié) :
+  $question
+
+  Éléments documentaires :
+  $evidence
+
+  Historique simulé :
+  $history
+
+  Tickets ouverts lors de la consultation : $tickets
+
+  Demande : faire examiner le signalement par un technicien habilité. Aucun diagnostic garanti ni commande d’équipement.

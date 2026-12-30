@@ -1,10 +1,13 @@
 """A bounded LangGraph workflow; ticket creation is unreachable before interrupt/resume."""
+from string import Template
 from typing import TypedDict
 from uuid import uuid4
 
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
+
+from src.config import load_prompt
 
 from .store import fingerprint
 
@@ -39,14 +42,10 @@ def build_graph(client):
         history = "\n".join(f"- {row['id']} ({row['date']}) : {row['summary']}" for row in state["history"])
         tickets = ", ".join(row["id"] for row in state["open_tickets"]) or "Aucun"
         draft = {"equipment_id": state["equipment_id"], "title": state["title"],
-                 "description": (
-                     f"Signalement utilisateur (non vérifié) :\n{state['question']}\n\n"
-                     f"Éléments documentaires :\n{state.get('evidence') or 'Non consultés pour ce brouillon.'}\n\n"
-                     f"Historique simulé :\n{history or 'Aucune intervention.'}\n\n"
-                     f"Tickets ouverts lors de la consultation : {tickets}\n\n"
-                     "Demande : faire examiner le signalement par un technicien habilité. "
-                     "Aucun diagnostic garanti ni commande d’équipement."
-                 )}
+                 "description": Template(load_prompt("ticket_draft_v1")["template"]).substitute(
+                     question=state["question"],
+                     evidence=state.get("evidence") or "Non consultés pour ce brouillon.",
+                     history=history or "Aucune intervention.", tickets=tickets)}
         client.store.validate(draft)
         return {"draft": draft, "status": "awaiting_approval",
                 "trace": state["trace"] + ["prepare_draft"]}

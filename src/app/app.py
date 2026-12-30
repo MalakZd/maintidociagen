@@ -11,6 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from src.access import document_access, register_upload
+from src.config import DB
+
+DEMO_USER = os.environ.get("MAINTIDOC_DEMO_USER", "technicien-demo")
+
 st.set_page_config(page_title="MAINTiDOC · Assistant maintenance", page_icon="🔧", layout="wide")
 st.html("""
 <style>
@@ -65,8 +70,7 @@ def purge_source(stem: str):
     """Supprime les anciens chunks de ce document pour éviter les doublons."""
     import psycopg2
     try:
-        c = psycopg2.connect(host="127.0.0.1", port=5433, user="maintidoc",
-                             password="change_me", dbname="maintidoc")
+        c = psycopg2.connect(**DB)
         with c, c.cursor() as cur:
             cur.execute("DELETE FROM data_maintidoc_text WHERE metadata_->>'source' = %s", (stem,))
         c.close()
@@ -89,6 +93,7 @@ with st.sidebar:
         pdf_path.parent.mkdir(parents=True, exist_ok=True)
         pdf_path.write_bytes(up.getbuffer())
         purge_source(pdf_path.stem)
+        register_upload(pdf_path.stem, DEMO_USER)
         log = ROOT / "data" / f"ingest_{pdf_path.stem}.log"
         env = {**os.environ, "PYTHONUTF8": "1", "HF_HUB_OFFLINE": "1"}
         proc = subprocess.Popen(
@@ -167,7 +172,7 @@ if submitted:
         from src.agent.photo import InvalidPhoto, answer_photo
 
         try:
-            with st.spinner("Analyse de la photo et consultation des documents…"):
+            with st.spinner("Analyse de la photo et consultation des documents…"), document_access(DEMO_USER):
                 reply, steps, images = answer_photo(question.strip(), photo.getvalue(), load_agent)
             st.session_state["photo_result"] = (question, photo.name, reply, steps, images)
             if reply.answer:
@@ -183,7 +188,7 @@ if submitted:
         try:
             ag = load_agent()
             images = []
-            with st.spinner("Consultation des documents et préparation de votre réponse…"):
+            with st.spinner("Consultation des documents et préparation de votre réponse…"), document_access(DEMO_USER):
                 text, steps, sources = ag.run_agent(question, verbose=False, image_results=images)
             st.session_state["result"] = (question, text, steps, sources, images)
             st.session_state.pop("photo_result", None)

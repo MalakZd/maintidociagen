@@ -3,19 +3,16 @@ from pathlib import Path
 
 import psycopg2
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.config import DB
+
 from llama_index.core import VectorStoreIndex, StorageContext, Settings, Document
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.core.schema import TextNode
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.vector_stores.postgres import PGVectorStore
 
-DB_PARAMS = {
-    "database": "maintidoc",
-    "host": "127.0.0.1",
-    "port": 5433,
-    "user": "maintidoc",
-    "password": "change_me",
-}
+DB_PARAMS = DB
 
 def build_nodes(records_path: str):
     records = json.loads(Path(records_path).read_text(encoding="utf-8"))

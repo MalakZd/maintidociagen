@@ -1,6 +1,9 @@
 import json, sys
 from pathlib import Path
 import psycopg2
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.config import DB
 from PIL import Image
 from sentence_transformers import SentenceTransformer
 
@@ -12,8 +15,7 @@ model = SentenceTransformer("clip-ViT-B-32")
 pil = [Image.open(r["path"]).convert("RGB") for r in images]
 vecs = model.encode(pil, batch_size=8, normalize_embeddings=True, show_progress_bar=True)
 
-conn = psycopg2.connect(host="127.0.0.1", port=5433, user="maintidoc",
-                        password="change_me", dbname="maintidoc")
+conn = psycopg2.connect(**DB)
 with conn, conn.cursor() as cur:
     cur.execute("""CREATE TABLE IF NOT EXISTS maintidoc_clip (
         id SERIAL PRIMARY KEY, source TEXT, page INT,

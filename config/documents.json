@@ -1,0 +1,14 @@
+{
+  "pacific_compresseur_plongee": {
+    "title": "Compresseur Pacific (Nardi), manuel d’utilisation",
+    "version": "1",
+    "equipment_ids": ["PACIFIC-01"],
+    "groups": ["maintenance"]
+  },
+  "demo_upload_atelier_orion": {
+    "title": "Atelier Orion, fiche de démonstration (document fictif)",
+    "version": "1",
+    "equipment_ids": [],
+    "groups": ["formation"]
+  }
+}

@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+from src.config import DB
+
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -124,8 +126,7 @@ def _clip_hits(question: str) -> list[tuple[str, str]]:
 
     vector = _clip_text_model().encode(question, normalize_embeddings=True)
     literal = "[" + ",".join(f"{x:.6f}" for x in vector) + "]"
-    with psycopg2.connect(host="127.0.0.1", port=5433, user="maintidoc", password="change_me",
-                          dbname="maintidoc") as connection, connection.cursor() as cursor:
+    with psycopg2.connect(**DB) as connection, connection.cursor() as cursor:
         cursor.execute("SELECT source, image_path FROM maintidoc_clip ORDER BY embedding <=> %s::vector LIMIT %s",
                        (literal, CLIP_K))
         return [(source, path.replace("\\", "/").rsplit("/", 1)[-1]) for source, path in cursor.fetchall()]
