@@ -1,0 +1,4 @@
+# Fins de ligne identiques sous Windows et dans les images Linux.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
